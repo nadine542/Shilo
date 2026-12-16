@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SHILO Global | Espace administrateur — Messages</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ===== MENU LATÉRAL ===== -->
+    <aside class="admin-sidebar" aria-label="Menu d'administration">
+      <a href="index.html" class="sidebar-logo" target="_blank" rel="noopener" aria-label="Voir le site public">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <p class="sidebar-title">Gestion</p>
+      <nav class="admin-nav" aria-label="Navigation administrateur">
+        <ul>
+          <li><a href="admin-tableau-de-bord.html">Tableau de bord</a></li>
+          <li><a href="admin-immobilier.html">Immobilier <span class="nav-count" id="nav-biens">3</span></a></li>
+          <li><a href="admin-offres.html">Offres d'emploi <span class="nav-count" id="nav-offres">1</span></a></li>
+          <li><a href="admin-candidatures.html">Candidatures <span class="nav-count" id="nav-candidatures">2</span></a></li>
+          <li><a href="admin-services.html">Services internationaux</a></li>
+          <li><a href="admin-messages.html" class="active" aria-current="page">Messages <span class="nav-count" id="nav-messages">1</span></a></li>
+          <li><a href="admin-parametres.html">Paramètres du site</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <div class="admin-content">
+
+      <header class="admin-topbar">
+        <h1>Messages</h1>
+        <div class="admin-topbar-user">
+          <span>Connecté : <strong id="admin-nom">Responsable</strong></span>
+          <button type="button" class="btn btn-logout" id="bouton-deconnexion">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <div class="admin-page-head">
+          <p class="section-intro">Messages envoyés depuis le formulaire de contact du site.</p>
+        </div>
+
+        <!-- ===== FILTRES ===== -->
+        <form class="admin-toolbar" id="filtres-admin-messages" aria-label="Filtrer les messages">
+          <div class="field search">
+            <label for="recherche-message">Rechercher</label>
+            <input type="search" id="recherche-message" name="recherche" placeholder="Nom, e-mail, objet, texte…">
+          </div>
+          <div class="field">
+            <label for="filtre-message-statut">Statut</label>
+            <select id="filtre-message-statut" name="statut">
+              <option value="">Tous</option>
+              <option value="nouveau">Nouveaux</option>
+              <option value="lu">Lus</option>
+              <option value="traite">Traités</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtre-message-objet">Objet</label>
+            <select id="filtre-message-objet" name="objet">
+              <option value="">Tous les objets</option>
+              <option value="immobilier">Immobilier</option>
+              <option value="placement">Placement de personnel</option>
+              <option value="services-internationaux">Services internationaux</option>
+              <option value="partenariat">Partenariat</option>
+              <option value="autre">Autre demande</option>
+            </select>
+          </div>
+        </form>
+
+        <!-- ===== LISTE DES MESSAGES ===== -->
+        <div class="table-wrap">
+          <table class="admin-table">
+            <caption class="visually-hidden">Liste des messages reçus</caption>
+            <thead>
+              <tr>
+                <th scope="col">Expéditeur</th>
+                <th scope="col">Objet</th>
+                <th scope="col">Message</th>
+                <th scope="col">Reçu le</th>
+                <th scope="col">Statut</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <!-- Lignes générées par admin.js à partir de localStorage (clé shilo_demo_v1, tableau messages) -->
+            <tbody id="liste-messages-admin">
+
+              <tr data-id="1" class="ligne-non-lue">
+                <td><strong>Koffi Exemple</strong><br><small>koffi.exemple@mail.com</small></td>
+                <td>Immobilier</td>
+                <td>Bonjour, je souhaite des informations sur le terrain à bâtir à Porto-Novo…</td>
+                <td>16/12/2026</td>
+                <td><span class="status status-nouveau">Nouveau</span></td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="voir" data-id="1">Lire</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="1">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+          <!-- Affiché par admin.js si aucun message ne correspond aux filtres -->
+          <p class="empty-table" id="messages-vide" hidden>Aucun message ne correspond à votre recherche.</p>
+        </div>
+
+        <!-- ===== DÉTAIL D'UN MESSAGE (affiché par admin.js au clic sur « Lire ») ===== -->
+        <section class="admin-panel" id="panneau-detail-message" aria-labelledby="titre-detail-message" hidden>
+          <div class="admin-page-head">
+            <h2 id="titre-detail-message">Détail du message</h2>
+            <button type="button" class="btn btn-outline btn-small" id="bouton-fermer-message">Fermer</button>
+          </div>
+
+          <div class="message-detail">
+
+            <p><span class="status status-nouveau" id="message-statut-actuel">Nouveau</span></p>
+
+            <h3 id="message-objet">Immobilier</h3>
+            <p class="bien-localisation">Reçu le <span id="message-date">16/12/2026</span></p>
+
+            <h4>Expéditeur</h4>
+            <ul class="check-list">
+              <li><strong>Nom :</strong> <span id="message-nom">Koffi Exemple</span></li>
+              <li><strong>Téléphone :</strong> <span id="message-telephone">Non renseigné</span></li>
+              <li><strong>E-mail :</strong> <span id="message-email">koffi.exemple@mail.com</span></li>
+            </ul>
+
+            <h4>Message</h4>
+            <div class="rich-text" id="message-texte">
+              <p>Bonjour, je souhaite des informations sur le terrain à bâtir à Porto-Novo.</p>
+            </div>
+
+          </div>
+
+          <!-- ===== TRAITEMENT ===== -->
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="bouton-marquer-lu">Marquer comme lu</button>
+            <button type="button" class="btn btn-primary" id="bouton-marquer-traite">Marquer comme traité</button>
+          </div>
+
+          <!-- ===== RÉPONSE DIRECTE ===== -->
+          <div class="form-actions">
+            <a href="#" class="btn btn-outline" id="message-repondre-mail" hidden>Répondre par e-mail</a>
+            <a href="#" class="btn btn-whatsapp" id="message-repondre-whatsapp" target="_blank" rel="noopener" hidden>Répondre sur WhatsApp</a>
+          </div>
+          <p class="field-help" id="message-sans-contact" hidden>Aucune adresse e-mail ni numéro de téléphone n'a été renseigné.</p>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ===== CONFIRMATION DE SUPPRESSION ===== -->
+  <div class="modal-overlay" id="modal-suppression-message" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titre-suppression-message">
+      <h2 id="titre-suppression-message">Supprimer ce message ?</h2>
+      <p>Le message de « <span id="suppression-message-nom"></span> » sera supprimé définitivement.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="bouton-annuler-suppression-message">Annuler</button>
+        <button type="button" class="btn btn-danger" id="bouton-confirmer-suppression-message">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SHILO Global | Espace administrateur — Biens immobiliers</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ===== MENU LATÉRAL ===== -->
+    <aside class="admin-sidebar" aria-label="Menu d'administration">
+      <a href="index.html" class="sidebar-logo" target="_blank" rel="noopener" aria-label="Voir le site public">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <p class="sidebar-title">Gestion</p>
+      <nav class="admin-nav" aria-label="Navigation administrateur">
+        <ul>
+          <li><a href="admin-tableau-de-bord.html">Tableau de bord</a></li>
+          <li><a href="admin-immobilier.html" class="active" aria-current="page">Immobilier <span class="nav-count" id="nav-biens">3</span></a></li>
+          <li><a href="admin-offres.html">Offres d'emploi <span class="nav-count" id="nav-offres">1</span></a></li>
+          <li><a href="admin-candidatures.html">Candidatures <span class="nav-count" id="nav-candidatures">0</span></a></li>
+          <li><a href="admin-services.html">Services internationaux</a></li>
+          <li><a href="admin-messages.html">Messages <span class="nav-count" id="nav-messages">0</span></a></li>
+          <li><a href="admin-parametres.html">Paramètres du site</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <div class="admin-content">
+
+      <header class="admin-topbar">
+        <h1>Biens immobiliers</h1>
+        <div class="admin-topbar-user">
+          <span>Connecté : <strong id="admin-nom">Responsable</strong></span>
+          <button type="button" class="btn btn-logout" id="bouton-deconnexion">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <div class="admin-page-head">
+          <p class="section-intro">Ajoutez, modifiez et publiez les biens affichés sur le site.</p>
+          <button type="button" class="btn btn-primary" id="bouton-nouveau-bien">+ Ajouter un bien</button>
+        </div>
+
+        <!-- ===== FILTRES ===== -->
+        <form class="admin-toolbar" id="filtres-admin-biens" aria-label="Filtrer les biens">
+          <div class="field search">
+            <label for="recherche-bien">Rechercher</label>
+            <input type="search" id="recherche-bien" name="recherche" placeholder="Titre, localisation, référence…">
+          </div>
+          <div class="field">
+            <label for="filtre-admin-type">Type</label>
+            <select id="filtre-admin-type" name="type">
+              <option value="">Tous</option>
+              <option value="villa">Villa</option>
+              <option value="appartement">Appartement</option>
+              <option value="maison">Maison</option>
+              <option value="terrain">Terrain</option>
+              <option value="commerce">Local commercial</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtre-admin-transaction">Transaction</label>
+            <select id="filtre-admin-transaction" name="transaction">
+              <option value="">Toutes</option>
+              <option value="location">Location</option>
+              <option value="vente">Vente</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtre-admin-publication">Publication</label>
+            <select id="filtre-admin-publication" name="publication">
+              <option value="">Toutes</option>
+              <option value="publie">Publiés</option>
+              <option value="depublie">Dépubliés</option>
+            </select>
+          </div>
+        </form>
+
+        <!-- ===== FORMULAIRE AJOUT / MODIFICATION ===== -->
+        <section class="admin-panel" id="panneau-bien" aria-labelledby="titre-panneau-bien" hidden>
+          <h2 id="titre-panneau-bien">Ajouter un bien</h2>
+
+          <form class="form" id="form-bien" novalidate>
+
+            <input type="hidden" name="id" id="bien-id" value="">
+
+            <fieldset>
+              <legend>Informations générales</legend>
+
+              <div class="field">
+                <label for="bien-titre">Titre <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="bien-titre" name="titre" required>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="bien-type">Type de bien <span class="required" aria-hidden="true">*</span></label>
+                  <select id="bien-type" name="type" required>
+                    <option value="">Choisir…</option>
+                    <option value="villa">Villa</option>
+                    <option value="appartement">Appartement</option>
+                    <option value="maison">Maison</option>
+                    <option value="terrain">Terrain</option>
+                    <option value="commerce">Local commercial</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bien-transaction">Transaction <span class="required" aria-hidden="true">*</span></label>
+                  <select id="bien-transaction" name="transaction" required>
+                    <option value="">Choisir…</option>
+                    <option value="vente">Vente</option>
+                    <option value="location">Location</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="bien-localisation">Localisation <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="bien-localisation" name="localisation" required placeholder="Ex. Cotonou">
+                </div>
+                <div class="field">
+                  <label for="bien-reference">Référence</label>
+                  <input type="text" id="bien-reference" name="reference" placeholder="Générée automatiquement si vide">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="bien-prix">Prix (FCFA)</label>
+                  <input type="number" id="bien-prix" name="prix" min="0" step="1000" placeholder="Laisser vide si sur demande">
+                </div>
+                <div class="field">
+                  <label for="bien-disponibilite">Disponibilité</label>
+                  <select id="bien-disponibilite" name="disponibilite">
+                    <option value="disponible">Disponible</option>
+                    <option value="reserve">Réservé</option>
+                    <option value="vendu">Vendu / loué</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Description et caractéristiques</legend>
+
+              <div class="field">
+                <label for="bien-description">Description complète <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="bien-description" name="description" rows="5" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="bien-caracteristiques">Caractéristiques</label>
+                <textarea id="bien-caracteristiques" name="caracteristiques" rows="5"
+                          placeholder="Une ligne par caractéristique, au format « Libellé : valeur »&#10;Ex. Chambres : 4"></textarea>
+                <p class="field-help">Une ligne par caractéristique, au format « Libellé : valeur ».</p>
+              </div>
+
+              <div class="field">
+                <label for="bien-infos">Informations complémentaires</label>
+                <textarea id="bien-infos" name="infos" rows="3"
+                          placeholder="Une ligne par information"></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Photos</legend>
+
+              <div class="field">
+                <label for="bien-photos">Ajouter des photos (JPG ou PNG, 3 Mo maximum chacune)</label>
+                <input type="file" id="bien-photos" name="photos" accept="image/jpeg,image/png" multiple>
+                <p class="field-help">Les formats et la taille sont contrôlés avant l'envoi.</p>
+              </div>
+
+              <!-- Aperçus générés par admin.js (FileReader). Chaque vignette permet de supprimer ou de remplacer la photo -->
+              <div class="photo-previews" id="apercu-photos" aria-live="polite"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Publication</legend>
+              <div class="switch-row">
+                <label class="switch" for="bien-publie">
+                  <input type="checkbox" id="bien-publie" name="publie" checked>
+                  <span class="switch-slider" aria-hidden="true"></span>
+                </label>
+                <span id="libelle-publication">Publié sur le site public</span>
+              </div>
+            </fieldset>
+
+            <div class="form-feedback" id="feedback-bien" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enregistrer le bien</button>
+              <button type="button" class="btn btn-outline" id="bouton-annuler-bien">Annuler</button>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- ===== LISTE DES BIENS ===== -->
+        <div class="table-wrap">
+          <table class="admin-table">
+            <caption class="visually-hidden">Liste des biens immobiliers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Photo</th>
+                <th scope="col">Titre</th>
+                <th scope="col">Type</th>
+                <th scope="col">Transaction</th>
+                <th scope="col">Localisation</th>
+                <th scope="col">Prix</th>
+                <th scope="col">Disponibilité</th>
+                <th scope="col">Publié</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <!-- Lignes générées par admin.js à partir de localStorage (clé shilo_demo_v1) -->
+            <tbody id="liste-biens-admin">
+
+              <tr data-id="1">
+                <td><img src="bien-1.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Villa avec jardin</strong><br><small>SHI-IMM-001</small></td>
+                <td>Villa</td>
+                <td><span class="status status-publie">Vente</span></td>
+                <td>Cotonou</td>
+                <td>85 000 000 FCFA</td>
+                <td>Disponible</td>
+                <td>
+                  <label class="switch" for="pub-1">
+                    <input type="checkbox" id="pub-1" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier la villa</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="1">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="1">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-id="2">
+                <td><img src="bien-2.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Appartement meublé</strong><br><small>SHI-IMM-002</small></td>
+                <td>Appartement</td>
+                <td><span class="status status-publie">Location</span></td>
+                <td>Calavi</td>
+                <td>150 000 FCFA / mois</td>
+                <td>Disponible</td>
+                <td>
+                  <label class="switch" for="pub-2">
+                    <input type="checkbox" id="pub-2" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier l'appartement</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="2">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="2">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-id="3">
+                <td><img src="bien-3.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Terrain à bâtir</strong><br><small>SHI-IMM-003</small></td>
+                <td>Terrain</td>
+                <td><span class="status status-publie">Vente</span></td>
+                <td>Porto-Novo</td>
+                <td>Prix sur demande</td>
+                <td>Disponible</td>
+                <td>
+                  <label class="switch" for="pub-3">
+                    <input type="checkbox" id="pub-3" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier le terrain</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="3">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="3">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+          <!-- Affiché par admin.js si aucun bien ne correspond aux filtres -->
+          <p class="empty-table" id="biens-vide" hidden>Aucun bien ne correspond à votre recherche.</p>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ===== CONFIRMATION DE SUPPRESSION ===== -->
+  <div class="modal-overlay" id="modal-suppression" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titre-suppression">
+      <h2 id="titre-suppression">Supprimer ce bien ?</h2>
+      <p>Le bien « <span id="suppression-titre"></span> » sera retiré de l'espace administrateur et du site. Cette action est définitive.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="bouton-annuler-suppression">Annuler</button>
+        <button type="button" class="btn btn-danger" id="bouton-confirmer-suppression">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SHILO Global | Espace administrateur — Biens immobiliers</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ===== MENU LATÉRAL ===== -->
+    <aside class="admin-sidebar" aria-label="Menu d'administration">
+      <a href="index.html" class="sidebar-logo" target="_blank" rel="noopener" aria-label="Voir le site public">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <p class="sidebar-title">Gestion</p>
+      <nav class="admin-nav" aria-label="Navigation administrateur">
+        <ul>
+          <li><a href="admin-tableau-de-bord.html">Tableau de bord</a></li>
+          <li><a href="admin-immobilier.html" class="active" aria-current="page">Immobilier <span class="nav-count" id="nav-biens">3</span></a></li>
+          <li><a href="admin-offres.html">Offres d'emploi <span class="nav-count" id="nav-offres">1</span></a></li>
+          <li><a href="admin-candidatures.html">Candidatures <span class="nav-count" id="nav-candidatures">0</span></a></li>
+          <li><a href="admin-services.html">Services internationaux</a></li>
+          <li><a href="admin-messages.html">Messages <span class="nav-count" id="nav-messages">0</span></a></li>
+          <li><a href="admin-parametres.html">Paramètres du site</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <div class="admin-content">
+
+      <header class="admin-topbar">
+        <h1>Biens immobiliers</h1>
+        <div class="admin-topbar-user">
+          <span>Connecté : <strong id="admin-nom">Responsable</strong></span>
+          <button type="button" class="btn btn-logout" id="bouton-deconnexion">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <div class="admin-page-head">
+          <p class="section-intro">Ajoutez, modifiez et publiez les biens affichés sur le site.</p>
+          <button type="button" class="btn btn-primary" id="bouton-nouveau-bien">+ Ajouter un bien</button>
+        </div>
+
+        <!-- ===== FILTRES ===== -->
+        <form class="admin-toolbar" id="filtres-admin-biens" aria-label="Filtrer les biens">
+          <div class="field search">
+            <label for="recherche-bien">Rechercher</label>
+            <input type="search" id="recherche-bien" name="recherche" placeholder="Titre, localisation, référence…">
+          </div>
+          <div class="field">
+            <label for="filtre-admin-type">Type</label>
+            <select id="filtre-admin-type" name="type">
+              <option value="">Tous</option>
+              <option value="villa">Villa</option>
+              <option value="appartement">Appartement</option>
+              <option value="maison">Maison</option>
+              <option value="terrain">Terrain</option>
+              <option value="commerce">Local commercial</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtre-admin-transaction">Transaction</label>
+            <select id="filtre-admin-transaction" name="transaction">
+              <option value="">Toutes</option>
+              <option value="location">Location</option>
+              <option value="vente">Vente</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtre-admin-publication">Publication</label>
+            <select id="filtre-admin-publication" name="publication">
+              <option value="">Toutes</option>
+              <option value="publie">Publiés</option>
+              <option value="depublie">Dépubliés</option>
+            </select>
+          </div>
+        </form>
+
+        <!-- ===== FORMULAIRE AJOUT / MODIFICATION ===== -->
+        <section class="admin-panel" id="panneau-bien" aria-labelledby="titre-panneau-bien" hidden>
+          <h2 id="titre-panneau-bien">Ajouter un bien</h2>
+
+          <form class="form" id="form-bien" novalidate>
+
+            <input type="hidden" name="id" id="bien-id" value="">
+
+            <fieldset>
+              <legend>Informations générales</legend>
+
+              <div class="field">
+                <label for="bien-titre">Titre <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="bien-titre" name="titre" required>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="bien-type">Type de bien <span class="required" aria-hidden="true">*</span></label>
+                  <select id="bien-type" name="type" required>
+                    <option value="">Choisir…</option>
+                    <option value="villa">Villa</option>
+                    <option value="appartement">Appartement</option>
+                    <option value="maison">Maison</option>
+                    <option value="terrain">Terrain</option>
+                    <option value="commerce">Local commercial</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bien-transaction">Transaction <span class="required" aria-hidden="true">*</span></label>
+                  <select id="bien-transaction" name="transaction" required>
+                    <option value="">Choisir…</option>
+                    <option value="vente">Vente</option>
+                    <option value="location">Location</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="bien-localisation">Localisation <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="bien-localisation" name="localisation" required placeholder="Ex. Cotonou">
+                </div>
+                <div class="field">
+                  <label for="bien-reference">Référence</label>
+                  <input type="text" id="bien-reference" name="reference" placeholder="Générée automatiquement si vide">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="bien-prix">Prix (FCFA)</label>
+                  <input type="number" id="bien-prix" name="prix" min="0" step="1000" placeholder="Laisser vide si sur demande">
+                </div>
+                <div class="field">
+                  <label for="bien-disponibilite">Disponibilité</label>
+                  <select id="bien-disponibilite" name="disponibilite">
+                    <option value="disponible">Disponible</option>
+                    <option value="reserve">Réservé</option>
+                    <option value="vendu">Vendu / loué</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Description et caractéristiques</legend>
+
+              <div class="field">
+                <label for="bien-description">Description complète <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="bien-description" name="description" rows="5" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="bien-caracteristiques">Caractéristiques</label>
+                <textarea id="bien-caracteristiques" name="caracteristiques" rows="5"
+                          placeholder="Une ligne par caractéristique, au format « Libellé : valeur »&#10;Ex. Chambres : 4"></textarea>
+                <p class="field-help">Une ligne par caractéristique, au format « Libellé : valeur ».</p>
+              </div>
+
+              <div class="field">
+                <label for="bien-infos">Informations complémentaires</label>
+                <textarea id="bien-infos" name="infos" rows="3"
+                          placeholder="Une ligne par information"></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Photos</legend>
+
+              <div class="field">
+                <label for="bien-photos">Ajouter des photos (JPG ou PNG, 3 Mo maximum chacune)</label>
+                <input type="file" id="bien-photos" name="photos" accept="image/jpeg,image/png" multiple>
+                <p class="field-help">Les formats et la taille sont contrôlés avant l'envoi.</p>
+              </div>
+
+              <!-- Aperçus générés par admin.js (FileReader). Chaque vignette permet de supprimer ou de remplacer la photo -->
+              <div class="photo-previews" id="apercu-photos" aria-live="polite"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Publication</legend>
+              <div class="switch-row">
+                <label class="switch" for="bien-publie">
+                  <input type="checkbox" id="bien-publie" name="publie" checked>
+                  <span class="switch-slider" aria-hidden="true"></span>
+                </label>
+                <span id="libelle-publication">Publié sur le site public</span>
+              </div>
+            </fieldset>
+
+            <div class="form-feedback" id="feedback-bien" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enregistrer le bien</button>
+              <button type="button" class="btn btn-outline" id="bouton-annuler-bien">Annuler</button>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- ===== LISTE DES BIENS ===== -->
+        <div class="table-wrap">
+          <table class="admin-table">
+            <caption class="visually-hidden">Liste des biens immobiliers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Photo</th>
+                <th scope="col">Titre</th>
+                <th scope="col">Type</th>
+                <th scope="col">Transaction</th>
+                <th scope="col">Localisation</th>
+                <th scope="col">Prix</th>
+                <th scope="col">Disponibilité</th>
+                <th scope="col">Publié</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <!-- Lignes générées par admin.js à partir de localStorage (clé shilo_demo_v1) -->
+            <tbody id="liste-biens-admin">
+
+              <tr data-id="1">
+                <td><img src="bien-1.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Villa avec jardin</strong><br><small>SHI-IMM-001</small></td>
+                <td>Villa</td>
+                <td><span class="status status-publie">Vente</span></td>
+                <td>Cotonou</td>
+                <td>85 000 000 FCFA</td>
+                <td>Disponible</td>
+                <td>
+                  <label class="switch" for="pub-1">
+                    <input type="checkbox" id="pub-1" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier la villa</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="1">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="1">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-id="2">
+                <td><img src="bien-2.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Appartement meublé</strong><br><small>SHI-IMM-002</small></td>
+                <td>Appartement</td>
+                <td><span class="status status-publie">Location</span></td>
+                <td>Calavi</td>
+                <td>150 000 FCFA / mois</td>
+                <td>Disponible</td>
+                <td>
+                  <label class="switch" for="pub-2">
+                    <input type="checkbox" id="pub-2" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier l'appartement</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="2">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="2">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-id="3">
+                <td><img src="bien-3.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Terrain à bâtir</strong><br><small>SHI-IMM-003</small></td>
+                <td>Terrain</td>
+                <td><span class="status status-publie">Vente</span></td>
+                <td>Porto-Novo</td>
+                <td>Prix sur demande</td>
+                <td>Disponible</td>
+                <td>
+                  <label class="switch" for="pub-3">
+                    <input type="checkbox" id="pub-3" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier le terrain</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="3">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="3">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+          <!-- Affiché par admin.js si aucun bien ne correspond aux filtres -->
+          <p class="empty-table" id="biens-vide" hidden>Aucun bien ne correspond à votre recherche.</p>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ===== CONFIRMATION DE SUPPRESSION ===== -->
+  <div class="modal-overlay" id="modal-suppression" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titre-suppression">
+      <h2 id="titre-suppression">Supprimer ce bien ?</h2>
+      <p>Le bien « <span id="suppression-titre"></span> » sera retiré de l'espace administrateur et du site. Cette action est définitive.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="bouton-annuler-suppression">Annuler</button>
+        <button type="button" class="btn btn-danger" id="bouton-confirmer-suppression">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SHILO Global | Espace administrateur — Biens immobiliers</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ===== MENU LATÉRAL ===== -->
+    <aside class="admin-sidebar" aria-label="Menu d'administration">
+      <a href="index.html" class="sidebar-logo" target="_blank" rel="noopener" aria-label="Voir le site public">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <p class="sidebar-title">Gestion</p>
+      <nav class="admin-nav" aria-label="Navigation administrateur">
+        <ul>
+          <li><a href="admin-tableau-de-bord.html">Tableau de bord</a></li>
+          <li><a href="admin-immobilier.html" class="active" aria-current="page">Immobilier <span class="nav-count" id="nav-biens">3</span></a></li>
+          <li><a href="admin-offres.html">Offres d'emploi <span class="nav-count" id="nav-offres">1</span></a></li>
+          <li><a href="admin-candidatures.html">Candidatures <span class="nav-count" id="nav-candidatures">0</span></a></li>
+          <li><a href="admin-services.html">Services internationaux</a></li>
+          <li><a href="admin-messages.html">Messages <span class="nav-count" id="nav-messages">0</span></a></li>
+          <li><a href="admin-parametres.html">Paramètres du site</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <div class="admin-content">
+
+      <header class="admin-topbar">
+        <h1>Biens immobiliers</h1>
+        <div class="admin-topbar-user">
+          <span>Connecté : <strong id="admin-nom">Responsable</strong></span>
+          <button type="button" class="btn btn-logout" id="bouton-deconnexion">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <div class="admin-page-head">
+          <p class="section-intro">Ajoutez, modifiez et publiez les biens affichés sur le site.</p>
+          <button type="button" class="btn btn-primary" id="bouton-nouveau-bien">+ Ajouter un bien</button>
+        </div>
+
+        <!-- ===== FILTRES ===== -->
+        <form class="admin-toolbar" id="filtres-admin-biens" aria-label="Filtrer les biens">
+          <div class="field search">
+            <label for="recherche-bien">Rechercher</label>
+            <input type="search" id="recherche-bien" name="recherche" placeholder="Titre, localisation, référence…">
+          </div>
+          <div class="field">
+            <label for="filtre-admin-type">Type</label>
+            <select id="filtre-admin-type" name="type">
+              <option value="">Tous</option>
+              <option value="villa">Villa</option>
+              <option value="appartement">Appartement</option>
+              <option value="maison">Maison</option>
+              <option value="terrain">Terrain</option>
+              <option value="commerce">Local commercial</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtre-admin-transaction">Transaction</label>
+            <select id="filtre-admin-transaction" name="transaction">
+              <option value="">Toutes</option>
+              <option value="location">Location</option>
+              <option value="vente">Vente</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtre-admin-publication">Publication</label>
+            <select id="filtre-admin-publication" name="publication">
+              <option value="">Toutes</option>
+              <option value="publie">Publiés</option>
+              <option value="depublie">Dépubliés</option>
+            </select>
+          </div>
+        </form>
+
+        <!-- ===== FORMULAIRE AJOUT / MODIFICATION ===== -->
+        <section class="admin-panel" id="panneau-bien" aria-labelledby="titre-panneau-bien" hidden>
+          <h2 id="titre-panneau-bien">Ajouter un bien</h2>
+
+          <form class="form" id="form-bien" novalidate>
+
+            <input type="hidden" name="id" id="bien-id" value="">
+
+            <fieldset>
+              <legend>Informations générales</legend>
+
+              <div class="field">
+                <label for="bien-titre">Titre <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="bien-titre" name="titre" required>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="bien-type">Type de bien <span class="required" aria-hidden="true">*</span></label>
+                  <select id="bien-type" name="type" required>
+                    <option value="">Choisir…</option>
+                    <option value="villa">Villa</option>
+                    <option value="appartement">Appartement</option>
+                    <option value="maison">Maison</option>
+                    <option value="terrain">Terrain</option>
+                    <option value="commerce">Local commercial</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bien-transaction">Transaction <span class="required" aria-hidden="true">*</span></label>
+                  <select id="bien-transaction" name="transaction" required>
+                    <option value="">Choisir…</option>
+                    <option value="vente">Vente</option>
+                    <option value="location">Location</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="bien-localisation">Localisation <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="bien-localisation" name="localisation" required placeholder="Ex. Cotonou">
+                </div>
+                <div class="field">
+                  <label for="bien-reference">Référence</label>
+                  <input type="text" id="bien-reference" name="reference" placeholder="Générée automatiquement si vide">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="bien-prix">Prix (FCFA)</label>
+                  <input type="number" id="bien-prix" name="prix" min="0" step="1000" placeholder="Laisser vide si sur demande">
+                </div>
+                <div class="field">
+                  <label for="bien-disponibilite">Disponibilité</label>
+                  <select id="bien-disponibilite" name="disponibilite">
+                    <option value="disponible">Disponible</option>
+                    <option value="reserve">Réservé</option>
+                    <option value="vendu">Vendu / loué</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Description et caractéristiques</legend>
+
+              <div class="field">
+                <label for="bien-description">Description complète <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="bien-description" name="description" rows="5" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="bien-caracteristiques">Caractéristiques</label>
+                <textarea id="bien-caracteristiques" name="caracteristiques" rows="5"
+                          placeholder="Une ligne par caractéristique, au format « Libellé : valeur »&#10;Ex. Chambres : 4"></textarea>
+                <p class="field-help">Une ligne par caractéristique, au format « Libellé : valeur ».</p>
+              </div>
+
+              <div class="field">
+                <label for="bien-infos">Informations complémentaires</label>
+                <textarea id="bien-infos" name="infos" rows="3"
+                          placeholder="Une ligne par information"></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Photos</legend>
+
+              <div class="field">
+                <label for="bien-photos">Ajouter des photos (JPG ou PNG, 3 Mo maximum chacune)</label>
+                <input type="file" id="bien-photos" name="photos" accept="image/jpeg,image/png" multiple>
+                <p class="field-help">Les formats et la taille sont contrôlés avant l'envoi.</p>
+              </div>
+
+              <!-- Aperçus générés par admin.js (FileReader). Chaque vignette permet de supprimer ou de remplacer la photo -->
+              <div class="photo-previews" id="apercu-photos" aria-live="polite"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Publication</legend>
+              <div class="switch-row">
+                <label class="switch" for="bien-publie">
+                  <input type="checkbox" id="bien-publie" name="publie" checked>
+                  <span class="switch-slider" aria-hidden="true"></span>
+                </label>
+                <span id="libelle-publication">Publié sur le site public</span>
+              </div>
+            </fieldset>
+
+            <div class="form-feedback" id="feedback-bien" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enregistrer le bien</button>
+              <button type="button" class="btn btn-outline" id="bouton-annuler-bien">Annuler</button>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- ===== LISTE DES BIENS ===== -->
+        <div class="table-wrap">
+          <table class="admin-table">
+            <caption class="visually-hidden">Liste des biens immobiliers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Photo</th>
+                <th scope="col">Titre</th>
+                <th scope="col">Type</th>
+                <th scope="col">Transaction</th>
+                <th scope="col">Localisation</th>
+                <th scope="col">Prix</th>
+                <th scope="col">Disponibilité</th>
+                <th scope="col">Publié</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <!-- Lignes générées par admin.js à partir de localStorage (clé shilo_demo_v1) -->
+            <tbody id="liste-biens-admin">
+
+              <tr data-id="1">
+                <td><img src="bien-1.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Villa avec jardin</strong><br><small>SHI-IMM-001</small></td>
+                <td>Villa</td>
+                <td><span class="status status-publie">Vente</span></td>
+                <td>Cotonou</td>
+                <td>85 000 000 FCFA</td>
+                <td>Disponible</td>
+                <td>
+                  <label class="switch" for="pub-1">
+                    <input type="checkbox" id="pub-1" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier la villa</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="1">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="1">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-id="2">
+                <td><img src="bien-2.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Appartement meublé</strong><br><small>SHI-IMM-002</small></td>
+                <td>Appartement</td>
+                <td><span class="status status-publie">Location</span></td>
+                <td>Calavi</td>
+                <td>150 000 FCFA / mois</td>
+                <td>Disponible</td>
+                <td>
+                  <label class="switch" for="pub-2">
+                    <input type="checkbox" id="pub-2" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier l'appartement</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="2">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="2">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-id="3">
+                <td><img src="bien-3.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Terrain à bâtir</strong><br><small>SHI-IMM-003</small></td>
+                <td>Terrain</td>
+                <td><span class="status status-publie">Vente</span></td>
+                <td>Porto-Novo</td>
+                <td>Prix sur demande</td>
+                <td>Disponible</td>
+                <td>
+                  <label class="switch" for="pub-3">
+                    <input type="checkbox" id="pub-3" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier le terrain</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="3">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="3">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+          <!-- Affiché par admin.js si aucun bien ne correspond aux filtres -->
+          <p class="empty-table" id="biens-vide" hidden>Aucun bien ne correspond à votre recherche.</p>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ===== CONFIRMATION DE SUPPRESSION ===== -->
+  <div class="modal-overlay" id="modal-suppression" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titre-suppression">
+      <h2 id="titre-suppression">Supprimer ce bien ?</h2>
+      <p>Le bien « <span id="suppression-titre"></span> » sera retiré de l'espace administrateur et du site. Cette action est définitive.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="bouton-annuler-suppression">Annuler</button>
+        <button type="button" class="btn btn-danger" id="bouton-confirmer-suppression">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SHILO Global | Espace administrateur — Biens immobiliers</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ===== MENU LATÉRAL ===== -->
+    <aside class="admin-sidebar" aria-label="Menu d'administration">
+      <a href="index.html" class="sidebar-logo" target="_blank" rel="noopener" aria-label="Voir le site public">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <p class="sidebar-title">Gestion</p>
+      <nav class="admin-nav" aria-label="Navigation administrateur">
+        <ul>
+          <li><a href="admin-tableau-de-bord.html">Tableau de bord</a></li>
+          <li><a href="admin-immobilier.html" class="active" aria-current="page">Immobilier <span class="nav-count" id="nav-biens">3</span></a></li>
+          <li><a href="admin-offres.html">Offres d'emploi <span class="nav-count" id="nav-offres">1</span></a></li>
+          <li><a href="admin-candidatures.html">Candidatures <span class="nav-count" id="nav-candidatures">0</span></a></li>
+          <li><a href="admin-services.html">Services internationaux</a></li>
+          <li><a href="admin-messages.html">Messages <span class="nav-count" id="nav-messages">0</span></a></li>
+          <li><a href="admin-parametres.html">Paramètres du site</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <div class="admin-content">
+
+      <header class="admin-topbar">
+        <h1>Biens immobiliers</h1>
+        <div class="admin-topbar-user">
+          <span>Connecté : <strong id="admin-nom">Responsable</strong></span>
+          <button type="button" class="btn btn-logout" id="bouton-deconnexion">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <div class="admin-page-head">
+          <p class="section-intro">Ajoutez, modifiez et publiez les biens affichés sur le site.</p>
+          <button type="button" class="btn btn-primary" id="bouton-nouveau-bien">+ Ajouter un bien</button>
+        </div>
+
+        <!-- ===== FILTRES ===== -->
+        <form class="admin-toolbar" id="filtres-admin-biens" aria-label="Filtrer les biens">
+          <div class="field search">
+            <label for="recherche-bien">Rechercher</label>
+            <input type="search" id="recherche-bien" name="recherche" placeholder="Titre, localisation, référence…">
+          </div>
+          <div class="field">
+            <label for="filtre-admin-type">Type</label>
+            <select id="filtre-admin-type" name="type">
+              <option value="">Tous</option>
+              <option value="villa">Villa</option>
+              <option value="appartement">Appartement</option>
+              <option value="maison">Maison</option>
+              <option value="terrain">Terrain</option>
+              <option value="commerce">Local commercial</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtre-admin-transaction">Transaction</label>
+            <select id="filtre-admin-transaction" name="transaction">
+              <option value="">Toutes</option>
+              <option value="location">Location</option>
+              <option value="vente">Vente</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtre-admin-publication">Publication</label>
+            <select id="filtre-admin-publication" name="publication">
+              <option value="">Toutes</option>
+              <option value="publie">Publiés</option>
+              <option value="depublie">Dépubliés</option>
+            </select>
+          </div>
+        </form>
+
+        <!-- ===== FORMULAIRE AJOUT / MODIFICATION ===== -->
+        <section class="admin-panel" id="panneau-bien" aria-labelledby="titre-panneau-bien" hidden>
+          <h2 id="titre-panneau-bien">Ajouter un bien</h2>
+
+          <form class="form" id="form-bien" novalidate>
+
+            <input type="hidden" name="id" id="bien-id" value="">
+
+            <fieldset>
+              <legend>Informations générales</legend>
+
+              <div class="field">
+                <label for="bien-titre">Titre <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="bien-titre" name="titre" required>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="bien-type">Type de bien <span class="required" aria-hidden="true">*</span></label>
+                  <select id="bien-type" name="type" required>
+                    <option value="">Choisir…</option>
+                    <option value="villa">Villa</option>
+                    <option value="appartement">Appartement</option>
+                    <option value="maison">Maison</option>
+                    <option value="terrain">Terrain</option>
+                    <option value="commerce">Local commercial</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bien-transaction">Transaction <span class="required" aria-hidden="true">*</span></label>
+                  <select id="bien-transaction" name="transaction" required>
+                    <option value="">Choisir…</option>
+                    <option value="vente">Vente</option>
+                    <option value="location">Location</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="bien-localisation">Localisation <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="bien-localisation" name="localisation" required placeholder="Ex. Cotonou">
+                </div>
+                <div class="field">
+                  <label for="bien-reference">Référence</label>
+                  <input type="text" id="bien-reference" name="reference" placeholder="Générée automatiquement si vide">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="bien-prix">Prix (FCFA)</label>
+                  <input type="number" id="bien-prix" name="prix" min="0" step="1000" placeholder="Laisser vide si sur demande">
+                </div>
+                <div class="field">
+                  <label for="bien-disponibilite">Disponibilité</label>
+                  <select id="bien-disponibilite" name="disponibilite">
+                    <option value="disponible">Disponible</option>
+                    <option value="reserve">Réservé</option>
+                    <option value="vendu">Vendu / loué</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Description et caractéristiques</legend>
+
+              <div class="field">
+                <label for="bien-description">Description complète <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="bien-description" name="description" rows="5" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="bien-caracteristiques">Caractéristiques</label>
+                <textarea id="bien-caracteristiques" name="caracteristiques" rows="5"
+                          placeholder="Une ligne par caractéristique, au format « Libellé : valeur »&#10;Ex. Chambres : 4"></textarea>
+                <p class="field-help">Une ligne par caractéristique, au format « Libellé : valeur ».</p>
+              </div>
+
+              <div class="field">
+                <label for="bien-infos">Informations complémentaires</label>
+                <textarea id="bien-infos" name="infos" rows="3"
+                          placeholder="Une ligne par information"></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Photos</legend>
+
+              <div class="field">
+                <label for="bien-photos">Ajouter des photos (JPG ou PNG, 3 Mo maximum chacune)</label>
+                <input type="file" id="bien-photos" name="photos" accept="image/jpeg,image/png" multiple>
+                <p class="field-help">Les formats et la taille sont contrôlés avant l'envoi.</p>
+              </div>
+
+              <!-- Aperçus générés par admin.js (FileReader). Chaque vignette permet de supprimer ou de remplacer la photo -->
+              <div class="photo-previews" id="apercu-photos" aria-live="polite"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Publication</legend>
+              <div class="switch-row">
+                <label class="switch" for="bien-publie">
+                  <input type="checkbox" id="bien-publie" name="publie" checked>
+                  <span class="switch-slider" aria-hidden="true"></span>
+                </label>
+                <span id="libelle-publication">Publié sur le site public</span>
+              </div>
+            </fieldset>
+
+            <div class="form-feedback" id="feedback-bien" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enregistrer le bien</button>
+              <button type="button" class="btn btn-outline" id="bouton-annuler-bien">Annuler</button>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- ===== LISTE DES BIENS ===== -->
+        <div class="table-wrap">
+          <table class="admin-table">
+            <caption class="visually-hidden">Liste des biens immobiliers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Photo</th>
+                <th scope="col">Titre</th>
+                <th scope="col">Type</th>
+                <th scope="col">Transaction</th>
+                <th scope="col">Localisation</th>
+                <th scope="col">Prix</th>
+                <th scope="col">Disponibilité</th>
+                <th scope="col">Publié</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <!-- Lignes générées par admin.js à partir de localStorage (clé shilo_demo_v1) -->
+            <tbody id="liste-biens-admin">
+
+              <tr data-id="1">
+                <td><img src="bien-1.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Villa avec jardin</strong><br><small>SHI-IMM-001</small></td>
+                <td>Villa</td>
+                <td><span class="status status-publie">Vente</span></td>
+                <td>Cotonou</td>
+                <td>85 000 000 FCFA</td>
+                <td>Disponible</td>
+                <td>
+                  <label class="switch" for="pub-1">
+                    <input type="checkbox" id="pub-1" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier la villa</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="1">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="1">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-id="2">
+                <td><img src="bien-2.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Appartement meublé</strong><br><small>SHI-IMM-002</small></td>
+                <td>Appartement</td>
+                <td><span class="status status-publie">Location</span></td>
+                <td>Calavi</td>
+                <td>150 000 FCFA / mois</td>
+                <td>Disponible</td>
+                <td>
+                  <label class="switch" for="pub-2">
+                    <input type="checkbox" id="pub-2" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier l'appartement</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="2">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="2">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-id="3">
+                <td><img src="bien-3.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Terrain à bâtir</strong><br><small>SHI-IMM-003</small></td>
+                <td>Terrain</td>
+                <td><span class="status status-publie">Vente</span></td>
+                <td>Porto-Novo</td>
+                <td>Prix sur demande</td>
+                <td>Disponible</td>
+                <td>
+                  <label class="switch" for="pub-3">
+                    <input type="checkbox" id="pub-3" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier le terrain</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="3">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="3">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+          <!-- Affiché par admin.js si aucun bien ne correspond aux filtres -->
+          <p class="empty-table" id="biens-vide" hidden>Aucun bien ne correspond à votre recherche.</p>
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ===== CONFIRMATION DE SUPPRESSION ===== -->
+  <div class="modal-overlay" id="modal-suppression" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titre-suppression">
+      <h2 id="titre-suppression">Supprimer ce bien ?</h2>
+      <p>Le bien « <span id="suppression-titre"></span> » sera retiré de l'espace administrateur et du site. Cette action est définitive.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="bouton-annuler-suppression">Annuler</button>
+        <button type="button" class="btn btn-danger" id="bouton-confirmer-suppression">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

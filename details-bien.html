@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Détails du bien immobilier proposé par SHILO Global International Service.">
+  <title>SHILO Global International Service | Détails du bien</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="immobilier.html" class="active">Immobilier</a></li>
+          <li><a href="placement.html">Placement de personnel</a></li>
+          <li><a href="services-internationaux.html">Services internationaux</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== FIL D'ARIANE ===== -->
+    <nav class="breadcrumb container" aria-label="Fil d'Ariane">
+      <a href="index.html">Accueil</a> <span aria-hidden="true">/</span>
+      <a href="immobilier.html">Immobilier</a> <span aria-hidden="true">/</span>
+      <span id="breadcrumb-titre" aria-current="page">Villa avec jardin</span>
+    </nav>
+
+    <!-- ===== C. FICHE DU BIEN ===== -->
+    <section class="section bien-detail" id="fiche-bien" data-bien-id="1">
+      <div class="container">
+        <div class="bien-detail-grid">
+
+          <!-- Colonne gauche : galerie et description -->
+          <div class="bien-detail-main">
+
+            <!-- Galerie : photos générées par js/main.js (une ou plusieurs photos) -->
+            <div class="gallery">
+              <div class="gallery-main">
+                <img src="assets/images/bien-1.jpg" alt="Villa avec jardin à Cotonou, vue de la façade" id="photo-principale" class="gallery-photo">
+              </div>
+              <div class="gallery-thumbs" id="miniatures" role="list">
+                <button type="button" class="thumb active" aria-label="Afficher la photo 1">
+                  <img src="assets/images/bien-1.jpg" alt="">
+                </button>
+                <button type="button" class="thumb" aria-label="Afficher la photo 2">
+                  <img src="assets/images/bien-1-b.jpg" alt="">
+                </button>
+                <button type="button" class="thumb" aria-label="Afficher la photo 3">
+                  <img src="assets/images/bien-1-c.jpg" alt="">
+                </button>
+              </div>
+            </div>
+
+            <div class="bien-description">
+              <h2>Description</h2>
+              <div id="bien-description" class="rich-text">
+                <p>
+                  Villa de plain-pied récemment construite, située dans un quartier calme de Cotonou.
+                  Elle dispose d'un jardin arboré, d'un espace de vie lumineux et de finitions soignées.
+                </p>
+              </div>
+            </div>
+
+            <div class="bien-infos">
+              <h2>Informations complémentaires</h2>
+              <ul id="bien-infos-complementaires" class="check-list">
+                <li>Accès facile aux axes principaux</li>
+                <li>Proximité des commerces et écoles</li>
+                <li>Disponibilité des visites sur rendez-vous</li>
+              </ul>
+            </div>
+
+          </div>
+
+          <!-- Colonne droite : résumé, prix et contact -->
+          <aside class="bien-detail-side">
+            <div class="card bien-summary">
+              <span class="badge">Vente</span>
+              <h1 id="bien-titre">Villa avec jardin</h1>
+              <p class="bien-localisation" id="bien-localisation">📍 Cotonou, Bénin</p>
+              <p class="bien-prix-grand" id="bien-prix">85 000 000 FCFA</p>
+              <p class="bien-reference">Référence : <strong id="bien-reference">SHI-IMM-001</strong></p>
+
+              <h2 class="side-title">Caractéristiques</h2>
+              <dl class="caracteristiques" id="bien-caracteristiques">
+                <div><dt>Type de bien</dt><dd>Villa</dd></div>
+                <div><dt>Surface habitable</dt><dd>180 m²</dd></div>
+                <div><dt>Surface du terrain</dt><dd>400 m²</dd></div>
+                <div><dt>Chambres</dt><dd>4</dd></div>
+                <div><dt>Salles de bain</dt><dd>3</dd></div>
+                <div><dt>Disponibilité</dt><dd>Immédiate</dd></div>
+              </dl>
+
+              <!-- Bouton WhatsApp : le message est complété par js/main.js avec le titre et la référence du bien -->
+              <a id="bouton-whatsapp-bien"
+                 href="https://wa.me/22900000000?text=Bonjour%20SHILO%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20le%20bien%20%22Villa%20avec%20jardin%22%20%28r%C3%A9f.%20SHI-IMM-001%29."
+                 class="btn btn-whatsapp btn-block" target="_blank" rel="noopener">
+                Nous contacter sur WhatsApp
+              </a>
+              <a href="contact.html" class="btn btn-outline btn-block">Formulaire de contact</a>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RETOUR À LA LISTE ===== -->
+    <section class="section-cta container">
+      <a href="immobilier.html" class="btn btn-outline">← Retour aux biens immobiliers</a>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>SHILO Global</h3>
+        <p>SHILO Global International Service<br>Immobilier · Placement de personnel · Services internationaux</p>
+      </div>
+      <div>
+        <h3>Liens utiles</h3>
+        <ul>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="placement.html">Offres d'emploi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Suivez-nous</h3>
+        <ul class="social-links">
+          <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 SHILO Global International Service. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

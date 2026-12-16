@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Détail de l'offre d'emploi et candidature auprès de SHILO Global International Service.">
+  <title>SHILO Global International Service | Détail de l'offre</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="immobilier.html">Immobilier</a></li>
+          <li><a href="placement.html" class="active">Placement de personnel</a></li>
+          <li><a href="services-internationaux.html">Services internationaux</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== FIL D'ARIANE ===== -->
+    <nav class="breadcrumb container" aria-label="Fil d'Ariane">
+      <a href="index.html">Accueil</a> <span aria-hidden="true">/</span>
+      <a href="placement.html#candidats">Offres d'emploi</a> <span aria-hidden="true">/</span>
+      <span id="breadcrumb-poste" aria-current="page">Comptable</span>
+    </nav>
+
+    <!-- ===== B. DÉTAIL DE L'OFFRE ===== -->
+    <section class="section offre-detail" id="fiche-offre" data-offre-id="1">
+      <div class="container">
+        <div class="offre-detail-grid">
+
+          <!-- Colonne gauche : contenu de l'offre -->
+          <div class="offre-detail-main">
+
+            <header class="offre-titre">
+              <div class="offre-header">
+                <span class="badge" id="offre-contrat">CDI</span>
+                <span class="offre-date" id="offre-date">Publiée le 10/12/2026</span>
+              </div>
+              <h1 id="offre-poste">Comptable</h1>
+              <p class="offre-localisation" id="offre-localisation">📍 Cotonou, Bénin</p>
+              <p class="offre-postes" id="offre-postes">2 postes disponibles</p>
+            </header>
+
+            <div class="rich-text">
+              <h2>Description du poste</h2>
+              <p id="offre-description">
+                Nous recherchons un comptable pour assurer la tenue de la comptabilité générale
+                et le suivi de la trésorerie de l'entreprise.
+              </p>
+
+              <h2>Missions</h2>
+              <ul id="offre-missions" class="check-list">
+                <li>Saisie et contrôle des opérations comptables.</li>
+                <li>Suivi de la trésorerie et des règlements.</li>
+                <li>Préparation des états financiers.</li>
+              </ul>
+
+              <h2>Compétences recherchées</h2>
+              <ul id="offre-competences" class="check-list">
+                <li>Maîtrise des outils de comptabilité informatisée.</li>
+                <li>Bonne connaissance des règles comptables en vigueur.</li>
+                <li>Rigueur et sens de l'organisation.</li>
+              </ul>
+
+              <h2>Expérience souhaitée</h2>
+              <p id="offre-experience">Deux ans minimum dans un poste comparable.</p>
+
+              <h2>Conditions de candidature</h2>
+              <p id="offre-conditions">
+                Merci de compléter le formulaire ci-contre. Votre candidature sera transmise à
+                l'entreprise via WhatsApp avec les informations saisies.
+              </p>
+
+              <h2>Informations complémentaires</h2>
+              <p id="offre-infos">Poste à pourvoir dès que possible.</p>
+            </div>
+
+          </div>
+
+          <!-- Colonne droite : formulaire de candidature -->
+          <aside class="offre-detail-side">
+            <div class="card candidature-card">
+              <h2>Postuler à cette offre</h2>
+
+              <form class="form" id="form-candidature" novalidate data-offre-id="1">
+
+                <input type="hidden" name="poste" id="cand-poste" value="Comptable">
+
+                <div class="field">
+                  <label for="cand-nom">Nom et prénom <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="cand-nom" name="nom" required autocomplete="name">
+                </div>
+
+                <div class="field">
+                  <label for="cand-telephone">Numéro de téléphone <span class="required" aria-hidden="true">*</span></label>
+                  <input type="tel" id="cand-telephone" name="telephone" required autocomplete="tel" placeholder="+229 ...">
+                </div>
+
+                <div class="field">
+                  <label for="cand-email">Adresse e-mail</label>
+                  <input type="email" id="cand-email" name="email" autocomplete="email">
+                </div>
+
+                <div class="field">
+                  <label for="cand-experience">Expérience professionnelle <span class="required" aria-hidden="true">*</span></label>
+                  <textarea id="cand-experience" name="experience" rows="4" required
+                            placeholder="Vos postes précédents, années d'expérience, formations…"></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="cand-motivation">Message de motivation</label>
+                  <textarea id="cand-motivation" name="motivation" rows="4"></textarea>
+                </div>
+
+                <!-- Dépôt de CV : affiché uniquement si la fonctionnalité est activée dans l'espace administrateur -->
+                <div class="field" id="champ-cv" hidden>
+                  <label for="cand-cv">CV (PDF, 2 Mo maximum)</label>
+                  <input type="file" id="cand-cv" name="cv" accept=".pdf,application/pdf">
+                  <p class="field-help">Formats acceptés : PDF. Taille maximale : 2 Mo.</p>
+                </div>
+
+                <p class="form-note">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+
+                <div class="form-feedback" id="feedback-candidature" role="status" aria-live="polite" hidden></div>
+
+                <!-- Le message WhatsApp est complété par js/main.js avec le poste et les informations saisies -->
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-whatsapp btn-block">Transmettre ma candidature par WhatsApp</button>
+                </div>
+
+              </form>
+            </div>
+
+            <a href="placement.html#candidats" class="btn btn-outline btn-block back-link">← Retour aux offres</a>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== APPEL À L'ACTION ===== -->
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <p>Une question sur ce poste ? Écrivez-nous directement.</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/22900000000?text=Bonjour%20SHILO%2C%20j'ai%20une%20question%20sur%20une%20offre%20d'emploi."
+             class="btn btn-whatsapp" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>SHILO Global</h3>
+        <p>SHILO Global International Service<br>Immobilier · Placement de personnel · Services internationaux</p>
+      </div>
+      <div>
+        <h3>Liens utiles</h3>
+        <ul>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="immobilier.html">Biens immobiliers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Suivez-nous</h3>
+        <ul class="social-links">
+          <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 SHILO Global International Service. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

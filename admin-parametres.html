@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SHILO Global | Espace administrateur — Paramètres du site</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ===== MENU LATÉRAL ===== -->
+    <aside class="admin-sidebar" aria-label="Menu d'administration">
+      <a href="index.html" class="sidebar-logo" target="_blank" rel="noopener" aria-label="Voir le site public">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <p class="sidebar-title">Gestion</p>
+      <nav class="admin-nav" aria-label="Navigation administrateur">
+        <ul>
+          <li><a href="admin-tableau-de-bord.html">Tableau de bord</a></li>
+          <li><a href="admin-immobilier.html">Immobilier <span class="nav-count" id="nav-biens">3</span></a></li>
+          <li><a href="admin-offres.html">Offres d'emploi <span class="nav-count" id="nav-offres">1</span></a></li>
+          <li><a href="admin-candidatures.html">Candidatures <span class="nav-count" id="nav-candidatures">2</span></a></li>
+          <li><a href="admin-services.html">Services internationaux</a></li>
+          <li><a href="admin-messages.html">Messages <span class="nav-count" id="nav-messages">1</span></a></li>
+          <li><a href="admin-parametres.html" class="active" aria-current="page">Paramètres du site</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <div class="admin-content">
+
+      <header class="admin-topbar">
+        <h1>Paramètres du site</h1>
+        <div class="admin-topbar-user">
+          <span>Connecté : <strong id="admin-nom">Responsable</strong></span>
+          <button type="button" class="btn btn-logout" id="bouton-deconnexion">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <div class="admin-page-head">
+          <p class="section-intro">Ces informations sont affichées dans l'en-tête, le pied de page et la page Contact du site public.</p>
+        </div>
+
+        <form class="form" id="form-parametres" novalidate>
+
+          <!-- ===== IDENTITÉ ===== -->
+          <section class="admin-panel" aria-labelledby="titre-identite">
+            <h2 id="titre-identite">Identité de l'entreprise</h2>
+
+            <div class="field">
+              <label for="param-nom">Nom de l'entreprise <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="param-nom" name="nom" required value="SHILO Global International Service">
+            </div>
+
+            <div class="field">
+              <label for="param-logo">Logo (PNG de préférence, 2 Mo maximum)</label>
+              <input type="file" id="param-logo" name="logo" accept="image/png,image/jpeg">
+              <p class="field-help">Le logo est affiché dans l'en-tête, le pied de page et l'espace administrateur.</p>
+            </div>
+
+            <!-- Aperçu généré par admin.js (FileReader) -->
+            <div class="photo-previews" id="apercu-logo" aria-live="polite">
+              <img src="logo-shilo.png" alt="Logo actuel" class="table-thumb" style="height:56px;width:auto;">
+            </div>
+          </section>
+
+          <!-- ===== COORDONNÉES ===== -->
+          <section class="admin-panel" aria-labelledby="titre-coordonnees">
+            <h2 id="titre-coordonnees">Coordonnées</h2>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="param-telephone">Téléphone <span class="required" aria-hidden="true">*</span></label>
+                <input type="tel" id="param-telephone" name="telephone" required value="+229 00 00 00 00" placeholder="+229 ...">
+              </div>
+              <div class="field">
+                <label for="param-whatsapp">Numéro WhatsApp <span class="required" aria-hidden="true">*</span></label>
+                <input type="tel" id="param-whatsapp" name="whatsapp" required value="+229 00 00 00 00" placeholder="+229 ...">
+                <p class="field-help">Utilisé pour tous les boutons WhatsApp du site. Indiquez le numéro avec l'indicatif, sans espaces ni signes particuliers.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="param-email">Adresse e-mail publique <span class="required" aria-hidden="true">*</span></label>
+                <input type="email" id="param-email" name="email" required value="contact@shilo-global.com">
+              </div>
+              <div class="field">
+                <label for="param-adresse">Adresse physique</label>
+                <input type="text" id="param-adresse" name="adresse" value="Quartier, rue, ville, Bénin" placeholder="Ex. Quartier, rue, ville">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="param-carte">Lien d'intégration de la carte (facultatif)</label>
+              <textarea id="param-carte" name="carte" rows="3" placeholder="Collez ici le code « Intégrer une carte » fourni par Google Maps"></textarea>
+              <p class="field-help">Si ce champ est rempli, la carte s'affiche sur la page Contact. Sinon, elle reste masquée.</p>
+            </div>
+          </section>
+
+          <!-- ===== RÉSEAUX SOCIAUX ===== -->
+          <section class="admin-panel" aria-labelledby="titre-reseaux">
+            <h2 id="titre-reseaux">Réseaux sociaux</h2>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="param-facebook">Facebook</label>
+                <input type="url" id="param-facebook" name="facebook" placeholder="https://facebook.com/...">
+              </div>
+              <div class="field">
+                <label for="param-instagram">Instagram</label>
+                <input type="url" id="param-instagram" name="instagram" placeholder="https://instagram.com/...">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="param-linkedin">LinkedIn</label>
+              <input type="url" id="param-linkedin" name="linkedin" placeholder="https://linkedin.com/company/...">
+              <p class="field-help">Laissez vide un réseau qui n'est pas utilisé : son lien ne sera pas affiché.</p>
+            </div>
+          </section>
+
+          <!-- ===== HORAIRES ===== -->
+          <section class="admin-panel" aria-labelledby="titre-horaires">
+            <h2 id="titre-horaires">Horaires d'ouverture</h2>
+
+            <div class="field">
+              <label for="param-horaires">Horaires (une ligne par plage)</label>
+              <textarea id="param-horaires" name="horaires" rows="4">Lundi au vendredi : 08h00 - 17h00
+Samedi : 09h00 - 13h00
+Dimanche : fermé</textarea>
+              <p class="field-help">Affichés sur la page Contact. Laissez vide pour masquer ce bloc.</p>
+            </div>
+          </section>
+
+          <div class="form-feedback" id="feedback-parametres" role="status" aria-live="polite" hidden></div>
+
+          <div class="form-actions admin-savebar">
+            <button type="submit" class="btn btn-primary">Enregistrer les paramètres</button>
+            <button type="reset" class="btn btn-outline">Annuler les modifications</button>
+          </div>
+
+        </form>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

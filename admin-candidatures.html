@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SHILO Global | Espace administrateur — Candidatures</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ===== MENU LATÉRAL ===== -->
+    <aside class="admin-sidebar" aria-label="Menu d'administration">
+      <a href="index.html" class="sidebar-logo" target="_blank" rel="noopener" aria-label="Voir le site public">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <p class="sidebar-title">Gestion</p>
+      <nav class="admin-nav" aria-label="Navigation administrateur">
+        <ul>
+          <li><a href="admin-tableau-de-bord.html">Tableau de bord</a></li>
+          <li><a href="admin-immobilier.html">Immobilier <span class="nav-count" id="nav-biens">3</span></a></li>
+          <li><a href="admin-offres.html">Offres d'emploi <span class="nav-count" id="nav-offres">1</span></a></li>
+          <li><a href="admin-candidatures.html" class="active" aria-current="page">Candidatures <span class="nav-count" id="nav-candidatures">2</span></a></li>
+          <li><a href="admin-services.html">Services internationaux</a></li>
+          <li><a href="admin-messages.html">Messages <span class="nav-count" id="nav-messages">0</span></a></li>
+          <li><a href="admin-parametres.html">Paramètres du site</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <div class="admin-content">
+
+      <header class="admin-topbar">
+        <h1>Candidatures</h1>
+        <div class="admin-topbar-user">
+          <span>Connecté : <strong id="admin-nom">Responsable</strong></span>
+          <button type="button" class="btn btn-logout" id="bouton-deconnexion">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <div class="admin-page-head">
+          <p class="section-intro">Consultez les candidatures reçues, suivez leur traitement et contactez les candidats.</p>
+        </div>
+
+        <!-- ===== FILTRES ===== -->
+        <form class="admin-toolbar" id="filtres-admin-candidatures" aria-label="Filtrer les candidatures">
+          <div class="field search">
+            <label for="recherche-candidature">Rechercher</label>
+            <input type="search" id="recherche-candidature" name="recherche" placeholder="Nom, poste, téléphone…">
+          </div>
+          <div class="field">
+            <label for="filtre-cand-statut">Statut</label>
+            <select id="filtre-cand-statut" name="statut">
+              <option value="">Tous les statuts</option>
+              <option value="nouvelle">Nouvelle</option>
+              <option value="en_examen">En cours d'examen</option>
+              <option value="retenue">Retenue</option>
+              <option value="non_retenue">Non retenue</option>
+              <option value="traitee">Traitée</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtre-cand-offre">Offre</label>
+            <select id="filtre-cand-offre" name="offre">
+              <option value="">Toutes les offres</option>
+              <option value="1">Comptable</option>
+              <option value="2">Agent d'accueil</option>
+            </select>
+          </div>
+        </form>
+
+        <!-- ===== LISTE DES CANDIDATURES ===== -->
+        <div class="table-wrap">
+          <table class="admin-table">
+            <caption class="visually-hidden">Liste des candidatures reçues</caption>
+            <thead>
+              <tr>
+                <th scope="col">Candidat</th>
+                <th scope="col">Poste</th>
+                <th scope="col">Téléphone</th>
+                <th scope="col">Reçue le</th>
+                <th scope="col">Statut</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <!-- Lignes générées par admin.js à partir de localStorage (clé shilo_demo_v1, tableau candidatures) -->
+            <tbody id="liste-candidatures-admin">
+
+              <tr data-id="1" data-offre="1">
+                <td><strong>Jean Exemple</strong><br><small>jean.exemple@mail.com</small></td>
+                <td>Comptable</td>
+                <td>+229 01 02 03 04</td>
+                <td>14/12/2026</td>
+                <td><span class="status status-nouvelle">Nouvelle</span></td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="voir" data-id="1">Consulter</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="1">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-id="2" data-offre="2">
+                <td><strong>Awa Exemple</strong><br><small>Sans e-mail</small></td>
+                <td>Agent d'accueil</td>
+                <td>+229 05 06 07 08</td>
+                <td>15/12/2026</td>
+                <td><span class="status status-examen">En cours d'examen</span></td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="voir" data-id="2">Consulter</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="2">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+          <!-- Affiché par admin.js si aucune candidature ne correspond aux filtres -->
+          <p class="empty-table" id="candidatures-vide" hidden>Aucune candidature ne correspond à votre recherche.</p>
+        </div>
+
+        <!-- ===== DÉTAIL D'UNE CANDIDATURE (affiché par admin.js au clic sur « Consulter ») ===== -->
+        <section class="admin-panel" id="panneau-detail-candidature" aria-labelledby="titre-detail-candidature" hidden>
+          <div class="admin-page-head">
+            <h2 id="titre-detail-candidature">Détail de la candidature</h2>
+            <button type="button" class="btn btn-outline btn-small" id="bouton-fermer-candidature">Fermer</button>
+          </div>
+
+          <div class="candidature-detail">
+
+            <p><span class="status status-nouvelle" id="cand-statut-actuel">Nouvelle</span></p>
+
+            <h3 id="cand-nom">Jean Exemple</h3>
+            <p class="bien-localisation">Candidature pour le poste de <strong id="cand-poste">Comptable</strong>, reçue le <span id="cand-date">14/12/2026</span></p>
+
+            <h4>Coordonnées</h4>
+            <ul class="check-list">
+              <li><strong>Téléphone :</strong> <span id="cand-telephone">+229 01 02 03 04</span></li>
+              <li><strong>E-mail :</strong> <span id="cand-email">jean.exemple@mail.com</span></li>
+            </ul>
+
+            <h4>Expérience professionnelle</h4>
+            <div class="rich-text" id="cand-experience">
+              <p>Cinq ans en comptabilité générale dans une PME du secteur commercial.</p>
+            </div>
+
+            <h4>Message de motivation</h4>
+            <div class="rich-text" id="cand-motivation">
+              <p>Je souhaite mettre mon expérience au service de votre entreprise.</p>
+            </div>
+
+            <h4>CV</h4>
+            <!-- Affiché uniquement si un CV a été déposé (version PHP/MySQL) -->
+            <p id="cand-cv-absent" class="field-help">Aucun CV transmis.</p>
+            <div class="form-actions" id="cand-cv-actions" hidden>
+              <a href="#" class="btn btn-outline btn-small" id="cand-cv-lien" target="_blank" rel="noopener">Télécharger le CV</a>
+            </div>
+
+          </div>
+
+          <!-- ===== TRAITEMENT ===== -->
+          <form class="form candidature-traitement" id="form-statut-candidature" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="cand-nouveau-statut">Statut de traitement</label>
+                <select id="cand-nouveau-statut" name="statut">
+                  <option value="nouvelle">Nouvelle</option>
+                  <option value="en_examen">En cours d'examen</option>
+                  <option value="retenue">Retenue</option>
+                  <option value="non_retenue">Non retenue</option>
+                  <option value="traitee">Traitée</option>
+                </select>
+              </div>
+              <div class="field align-end">
+                <button type="submit" class="btn btn-primary">Mettre à jour le statut</button>
+              </div>
+            </div>
+            <div class="form-feedback" id="feedback-statut-candidature" role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <!-- ===== CONTACT DIRECT ===== -->
+          <div class="form-actions">
+            <a href="#" class="btn btn-whatsapp" id="cand-whatsapp" target="_blank" rel="noopener">Écrire au candidat sur WhatsApp</a>
+            <a href="#" class="btn btn-outline" id="cand-mail" hidden>Envoyer un e-mail</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ===== CONFIRMATION DE SUPPRESSION ===== -->
+  <div class="modal-overlay" id="modal-suppression-candidature" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titre-suppression-candidature">
+      <h2 id="titre-suppression-candidature">Supprimer cette candidature ?</h2>
+      <p>La candidature de « <span id="suppression-candidature-nom"></span> » sera supprimée définitivement.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="bouton-annuler-suppression-candidature">Annuler</button>
+        <button type="button" class="btn btn-danger" id="bouton-confirmer-suppression-candidature">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

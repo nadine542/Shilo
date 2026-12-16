@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SHILO Global | Espace administrateur — Services internationaux</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ===== MENU LATÉRAL ===== -->
+    <aside class="admin-sidebar" aria-label="Menu d'administration">
+      <a href="index.html" class="sidebar-logo" target="_blank" rel="noopener" aria-label="Voir le site public">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <p class="sidebar-title">Gestion</p>
+      <nav class="admin-nav" aria-label="Navigation administrateur">
+        <ul>
+          <li><a href="admin-tableau-de-bord.html">Tableau de bord</a></li>
+          <li><a href="admin-immobilier.html">Immobilier <span class="nav-count" id="nav-biens">3</span></a></li>
+          <li><a href="admin-offres.html">Offres d'emploi <span class="nav-count" id="nav-offres">1</span></a></li>
+          <li><a href="admin-candidatures.html">Candidatures <span class="nav-count" id="nav-candidatures">2</span></a></li>
+          <li><a href="admin-services.html" class="active" aria-current="page">Services internationaux</a></li>
+          <li><a href="admin-messages.html">Messages <span class="nav-count" id="nav-messages">0</span></a></li>
+          <li><a href="admin-parametres.html">Paramètres du site</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <div class="admin-content">
+
+      <header class="admin-topbar">
+        <h1>Services internationaux</h1>
+        <div class="admin-topbar-user">
+          <span>Connecté : <strong id="admin-nom">Responsable</strong></span>
+          <button type="button" class="btn btn-logout" id="bouton-deconnexion">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <div class="admin-page-head">
+          <p class="section-intro">Ajoutez, modifiez et publiez les services présentés sur le site.</p>
+          <button type="button" class="btn btn-primary" id="bouton-nouveau-service">+ Ajouter un service</button>
+        </div>
+
+        <!-- ===== PRÉSENTATION GÉNÉRALE DE LA PAGE ===== -->
+        <section class="admin-panel" aria-labelledby="titre-presentation-services">
+          <h2 id="titre-presentation-services">Présentation générale</h2>
+          <form class="form" id="form-presentation-services" novalidate>
+            <div class="field">
+              <label for="presentation-services">Texte d'introduction de la page (une ligne vide sépare deux paragraphes)</label>
+              <textarea id="presentation-services" name="presentation" rows="5"></textarea>
+            </div>
+            <div class="form-feedback" id="feedback-presentation-services" role="status" aria-live="polite" hidden></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-small">Enregistrer la présentation</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ===== FILTRES ===== -->
+        <form class="admin-toolbar" id="filtres-admin-services" aria-label="Filtrer les services">
+          <div class="field search">
+            <label for="recherche-service">Rechercher</label>
+            <input type="search" id="recherche-service" name="recherche" placeholder="Titre ou description…">
+          </div>
+          <div class="field">
+            <label for="filtre-service-publication">Publication</label>
+            <select id="filtre-service-publication" name="publication">
+              <option value="">Tous</option>
+              <option value="publie">Publiés</option>
+              <option value="depublie">Dépubliés</option>
+            </select>
+          </div>
+        </form>
+
+        <!-- ===== LISTE DES SERVICES ===== -->
+        <div class="table-wrap">
+          <table class="admin-table">
+            <caption class="visually-hidden">Liste des services internationaux</caption>
+            <thead>
+              <tr>
+                <th scope="col">Image</th>
+                <th scope="col">Service</th>
+                <th scope="col">Résumé</th>
+                <th scope="col">Publié</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <!-- Lignes générées par admin.js à partir de localStorage (clé shilo_demo_v1, tableau services) -->
+            <tbody id="liste-services-admin">
+
+              <tr data-id="1">
+                <td><img src="service-1.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Accompagnement administratif</strong></td>
+                <td>Aide à la constitution et au suivi de dossiers administratifs à l'international.</td>
+                <td>
+                  <label class="switch" for="pub-service-1">
+                    <input type="checkbox" id="pub-service-1" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier le service Accompagnement administratif</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="1">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="1">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-id="2">
+                <td><img src="service-2.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Orientation et mobilité</strong></td>
+                <td>Conseils pour les projets d'études, de formation ou de travail à l'étranger.</td>
+                <td>
+                  <label class="switch" for="pub-service-2">
+                    <input type="checkbox" id="pub-service-2" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier le service Orientation et mobilité</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="2">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="2">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-id="3">
+                <td><img src="service-3.jpg" alt="" class="table-thumb"></td>
+                <td><strong>Partenariats internationaux</strong></td>
+                <td>Mise en relation et accompagnement pour vos projets de coopération.</td>
+                <td>
+                  <label class="switch" for="pub-service-3">
+                    <input type="checkbox" id="pub-service-3" checked>
+                    <span class="switch-slider"><span class="visually-hidden">Publier ou dépublier le service Partenariats internationaux</span></span>
+                  </label>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="3">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="3">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+          <!-- Affiché par admin.js si aucun service ne correspond aux filtres -->
+          <p class="empty-table" id="services-vide" hidden>Aucun service ne correspond à votre recherche.</p>
+        </div>
+
+        <!-- ===== FORMULAIRE AJOUT / MODIFICATION ===== -->
+        <section class="admin-panel" id="panneau-service" aria-labelledby="titre-panneau-service" hidden>
+          <h2 id="titre-panneau-service">Ajouter un service</h2>
+
+          <form class="form" id="form-service" novalidate>
+
+            <input type="hidden" name="id" id="service-id" value="">
+
+            <fieldset>
+              <legend>Informations du service</legend>
+
+              <div class="field">
+                <label for="service-titre">Titre du service <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="service-titre" name="titre" required>
+              </div>
+
+              <div class="field">
+                <label for="service-resume">Résumé (affiché sur la page des services) <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="service-resume" name="resume" rows="2" required maxlength="200"></textarea>
+                <p class="field-help">200 caractères maximum.</p>
+              </div>
+
+              <div class="field">
+                <label for="service-description">Description complète <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="service-description" name="description" rows="5" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="service-conditions">Conditions et informations complémentaires</label>
+                <textarea id="service-conditions" name="conditions" rows="4"></textarea>
+                <p class="field-help">Une ligne par condition ou information.</p>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Image illustrative</legend>
+
+              <div class="field">
+                <label for="service-image">Ajouter une image (JPG ou PNG, 3 Mo maximum)</label>
+                <input type="file" id="service-image" name="image" accept="image/jpeg,image/png">
+                <p class="field-help">Les formats et la taille sont contrôlés avant l'envoi.</p>
+              </div>
+
+              <div class="field">
+                <label for="service-alt">Description de l'image (texte alternatif) <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="service-alt" name="alt" required placeholder="Ex. Illustration du service d'accompagnement administratif">
+              </div>
+
+              <!-- Aperçu généré par admin.js (FileReader) -->
+              <div class="photo-previews" id="apercu-service-image" aria-live="polite"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Publication</legend>
+              <div class="switch-row">
+                <label class="switch" for="service-publie">
+                  <input type="checkbox" id="service-publie" name="publie" checked>
+                  <span class="switch-slider" aria-hidden="true"></span>
+                </label>
+                <span id="libelle-publication-service">Publié sur le site public</span>
+              </div>
+            </fieldset>
+
+            <div class="form-feedback" id="feedback-service" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enregistrer le service</button>
+              <button type="button" class="btn btn-outline" id="bouton-annuler-service">Annuler</button>
+            </div>
+
+          </form>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ===== CONFIRMATION DE SUPPRESSION ===== -->
+  <div class="modal-overlay" id="modal-suppression-service" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titre-suppression-service">
+      <h2 id="titre-suppression-service">Supprimer ce service ?</h2>
+      <p>Le service « <span id="suppression-service-titre"></span> » sera retiré de l'espace administrateur et du site. Cette action est définitive.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="bouton-annuler-suppression-service">Annuler</button>
+        <button type="button" class="btn btn-danger" id="bouton-confirmer-suppression-service">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SHILO Global International Service : immobilier, placement de personnel et services internationaux.">
+  <title>SHILO Global International Service | Accueil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER / NAVIGATION ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html" class="active">Accueil</a></li>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="immobilier.html">Immobilier</a></li>
+          <li><a href="placement.html">Placement de personnel</a></li>
+          <li><a href="services-internationaux.html">Services internationaux</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== A. BANNIÈRE PRINCIPALE ===== -->
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>SHILO Global International Service</h1>
+        <p class="hero-tagline">Votre partenaire pour l'immobilier, l'emploi et l'international</p>
+        <p class="hero-text">
+          Nous accompagnons particuliers, entreprises et candidats dans leurs projets,
+          avec sérieux, proximité et un suivi personnalisé à chaque étape.
+        </p>
+        <div class="hero-actions">
+          <a href="#domaines" class="btn btn-primary">Découvrir nos services</a>
+          <a href="contact.html" class="btn btn-secondary">Nous contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== B. PRÉSENTATION DE L'ENTREPRISE ===== -->
+    <section class="section about-preview">
+      <div class="container about-preview-inner">
+        <div class="about-preview-text">
+          <h2>Qui sommes-nous ?</h2>
+          <p>
+            SHILO Global International Service est une entreprise dédiée à l'accompagnement
+            de ses clients dans trois domaines complémentaires. Notre engagement : une relation
+            de confiance fondée sur la transparence et la qualité de service.
+          </p>
+          <a href="apropos.html" class="btn btn-outline">En savoir plus</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== C. NOS DOMAINES D'ACTIVITÉ ===== -->
+    <section class="section" id="domaines">
+      <div class="container">
+        <h2 class="section-title">Nos domaines d'activité</h2>
+        <div class="grid grid-3">
+
+          <article class="card domaine-card">
+            <div class="card-icon" aria-hidden="true">🏠</div>
+            <h3>Immobilier</h3>
+            <p>Location et vente de biens, sélectionnés et présentés avec précision.</p>
+            <a href="immobilier.html" class="btn btn-primary btn-block">Voir la rubrique</a>
+          </article>
+
+          <article class="card domaine-card">
+            <div class="card-icon" aria-hidden="true">🤝</div>
+            <h3>Placement de personnel</h3>
+            <p>Mise en relation entre entreprises qui recrutent et candidats à la recherche d'un emploi.</p>
+            <a href="placement.html" class="btn btn-primary btn-block">Voir la rubrique</a>
+          </article>
+
+          <article class="card domaine-card">
+            <div class="card-icon" aria-hidden="true">🌍</div>
+            <h3>Services internationaux</h3>
+            <p>Des prestations pensées pour vos démarches et projets à l'étranger.</p>
+            <a href="services-internationaux.html" class="btn btn-primary btn-block">Voir la rubrique</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== D. SÉLECTION IMMOBILIÈRE ===== -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Sélection immobilière</h2>
+        <div class="grid grid-3" id="selection-immobiliere">
+
+          <!-- Les cartes seront générées par js/main.js à partir des biens publiés -->
+          <article class="card bien-card">
+            <img src="assets/images/bien-1.jpg" alt="Villa avec jardin à Cotonou" class="bien-photo">
+            <div class="bien-body">
+              <span class="badge">Vente</span>
+              <h3>Villa avec jardin</h3>
+              <p class="bien-localisation">📍 Cotonou, Bénin</p>
+              <p class="bien-prix">Prix : 85 000 000 FCFA</p>
+              <a href="details-bien.html?id=1" class="btn btn-outline btn-block">Voir les détails</a>
+            </div>
+          </article>
+
+          <article class="card bien-card">
+            <img src="assets/images/bien-2.jpg" alt="Appartement meublé" class="bien-photo">
+            <div class="bien-body">
+              <span class="badge">Location</span>
+              <h3>Appartement meublé</h3>
+              <p class="bien-localisation">📍 Calavi, Bénin</p>
+              <p class="bien-prix">Prix : 150 000 FCFA / mois</p>
+              <a href="details-bien.html?id=2" class="btn btn-outline btn-block">Voir les détails</a>
+            </div>
+          </article>
+
+          <article class="card bien-card">
+            <img src="assets/images/bien-3.jpg" alt="Terrain à bâtir" class="bien-photo">
+            <div class="bien-body">
+              <span class="badge">Vente</span>
+              <h3>Terrain à bâtir</h3>
+              <p class="bien-localisation">📍 Porto-Novo, Bénin</p>
+              <p class="bien-prix">Prix : sur demande</p>
+              <a href="details-bien.html?id=3" class="btn btn-outline btn-block">Voir les détails</a>
+            </div>
+          </article>
+
+        </div>
+        <div class="section-cta">
+          <a href="immobilier.html" class="btn btn-primary">Voir tous les biens</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== E. PLACEMENT DE PERSONNEL ===== -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Placement de personnel</h2>
+        <p class="section-intro">Choisissez votre situation pour accéder au service adapté.</p>
+        <div class="grid grid-2">
+
+          <article class="card access-card">
+            <h3>Vous êtes employeur</h3>
+            <p>Confiez-nous vos besoins en personnel. Soumettez votre offre d'emploi et nous l'examinerons.</p>
+            <a href="placement.html#employeurs" class="btn btn-primary">Soumettre une offre</a>
+          </article>
+
+          <article class="card access-card">
+            <h3>Vous êtes candidat</h3>
+            <p>Consultez les offres d'emploi publiées par SHILO et postulez en quelques clics.</p>
+            <a href="placement.html#candidats" class="btn btn-primary">Consulter les offres</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== F. SERVICES INTERNATIONAUX ===== -->
+    <section class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Services internationaux</h2>
+        <p class="section-intro">
+          Nous vous accompagnons dans vos démarches et projets au-delà des frontières.
+          Le détail de nos prestations est disponible sur la page dédiée.
+        </p>
+        <div class="section-cta">
+          <a href="services-internationaux.html" class="btn btn-outline">Découvrir les services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== G. CONTACT RAPIDE ===== -->
+    <section class="section contact-quick">
+      <div class="container contact-quick-inner">
+        <div>
+          <h2>Contact rapide</h2>
+          <ul class="contact-list">
+            <li>📞 <a href="tel:+22900000000">+229 00 00 00 00</a></li>
+            <li>✉️ <a href="mailto:contact@shilo-global.com">contact@shilo-global.com</a></li>
+          </ul>
+        </div>
+        <a href="https://wa.me/22900000000?text=Bonjour%20SHILO%2C%20je%20souhaite%20obtenir%20des%20informations."
+           class="btn btn-whatsapp" target="_blank" rel="noopener">
+          Nous écrire sur WhatsApp
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>SHILO Global</h3>
+        <p>SHILO Global International Service<br>Immobilier · Placement de personnel · Services internationaux</p>
+      </div>
+      <div>
+        <h3>Liens utiles</h3>
+        <ul>
+          <li><a href="apropos.html">À propos</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="placement.html">Offres d'emploi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Suivez-nous</h3>
+        <ul class="social-links">
+          <li><a href="#" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 SHILO Global International Service. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

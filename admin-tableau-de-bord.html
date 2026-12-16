@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SHILO Global | Espace administrateur — Tableau de bord</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ===== MENU LATÉRAL ===== -->
+    <aside class="admin-sidebar" aria-label="Menu d'administration">
+      <a href="index.html" class="sidebar-logo" target="_blank" rel="noopener" aria-label="Voir le site public">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <p class="sidebar-title">Gestion</p>
+      <nav class="admin-nav" aria-label="Navigation administrateur">
+        <ul>
+          <li><a href="admin-tableau-de-bord.html" class="active" aria-current="page">Tableau de bord</a></li>
+          <li><a href="admin-immobilier.html">Immobilier <span class="nav-count" id="nav-biens">3</span></a></li>
+          <li><a href="admin-offres.html">Offres d'emploi <span class="nav-count" id="nav-offres">1</span></a></li>
+          <li><a href="admin-candidatures.html">Candidatures <span class="nav-count" id="nav-candidatures">0</span></a></li>
+          <li><a href="admin-services.html">Services internationaux</a></li>
+          <li><a href="admin-messages.html">Messages <span class="nav-count" id="nav-messages">0</span></a></li>
+          <li><a href="admin-parametres.html">Paramètres du site</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <div class="admin-content">
+
+      <header class="admin-topbar">
+        <h1>Tableau de bord</h1>
+        <div class="admin-topbar-user">
+          <span>Connecté : <strong id="admin-nom">Responsable</strong></span>
+          <button type="button" class="btn btn-logout" id="bouton-deconnexion">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <p class="section-intro">Vue d'ensemble de l'activité du site.</p>
+
+        <!-- ===== INDICATEURS ===== -->
+        <section aria-labelledby="titre-indicateurs">
+          <h2 id="titre-indicateurs" class="visually-hidden">Indicateurs</h2>
+          <div class="stats-grid">
+
+            <article class="stat-card">
+              <span class="stat-label">Biens immobiliers</span>
+              <span class="stat-value" id="stat-biens-total">3</span>
+              <span class="stat-detail"><span id="stat-biens-publies">3</span> publiés</span>
+              <a href="admin-immobilier.html" class="stat-link">Gérer les biens →</a>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-label">Offres reçues</span>
+              <span class="stat-value" id="stat-offres-total">2</span>
+              <span class="stat-detail"><span id="stat-offres-attente">1</span> en attente de validation</span>
+              <a href="admin-offres.html" class="stat-link">Traiter les offres →</a>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-label">Offres publiées</span>
+              <span class="stat-value" id="stat-offres-publiees">1</span>
+              <span class="stat-detail">Visibles sur le site public</span>
+              <a href="admin-offres.html?statut=publiee" class="stat-link">Voir les offres publiées →</a>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-label">Candidatures</span>
+              <span class="stat-value" id="stat-candidatures">0</span>
+              <span class="stat-detail"><span id="stat-candidatures-nouvelles">0</span> nouvelles</span>
+              <a href="admin-candidatures.html" class="stat-link">Consulter les candidatures →</a>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-label">Messages reçus</span>
+              <span class="stat-value" id="stat-messages">0</span>
+              <span class="stat-detail"><span id="stat-messages-nouveaux">0</span> non lus</span>
+              <a href="admin-messages.html" class="stat-link">Lire les messages →</a>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- ===== DERNIÈRES OPÉRATIONS ===== -->
+        <section class="admin-panel" aria-labelledby="titre-operations">
+          <h2 id="titre-operations">Dernières opérations</h2>
+
+          <!-- Liste alimentée par admin.js (journal des actions enregistrées) -->
+          <ul class="activity-list" id="liste-operations">
+            <li>
+              <span>Offre d'emploi « Comptable » publiée</span>
+              <span class="activity-date">16/12/2026 · 09:12</span>
+            </li>
+            <li>
+              <span>Offre d'emploi « Agent d'accueil » reçue (en attente)</span>
+              <span class="activity-date">12/12/2026 · 14:30</span>
+            </li>
+            <li>
+              <span>Bien « Terrain à bâtir » mis à jour</span>
+              <span class="activity-date">11/12/2026 · 10:05</span>
+            </li>
+          </ul>
+
+          <!-- Affiché par admin.js si aucune opération n'est enregistrée -->
+          <p class="empty-table" id="operations-vide" hidden>Aucune opération enregistrée pour le moment.</p>
+        </section>
+
+        <!-- ===== RACCOURCIS ===== -->
+        <section class="admin-panel" aria-labelledby="titre-raccourcis">
+          <h2 id="titre-raccourcis">Actions rapides</h2>
+          <div class="grid grid-3">
+            <a href="admin-immobilier.html" class="btn btn-outline btn-block">Ajouter un bien</a>
+            <a href="admin-offres.html" class="btn btn-outline btn-block">Valider une offre</a>
+            <a href="admin-messages.html" class="btn btn-outline btn-block">Répondre aux messages</a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

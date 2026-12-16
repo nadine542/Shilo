@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SHILO Global | Espace administrateur — Connexion</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body admin-login-page">
+
+  <main class="login-wrap">
+    <div class="login-card card">
+
+      <a href="index.html" class="login-logo" aria-label="Retour au site SHILO Global">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <h1>Espace administrateur</h1>
+      <p class="login-intro">Connectez-vous pour gérer les contenus du site.</p>
+
+      <form class="form" id="form-connexion" novalidate>
+
+        <div class="field">
+          <label for="admin-identifiant">Identifiant ou adresse e-mail <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="admin-identifiant" name="identifiant" required
+                 autocomplete="username" autocapitalize="off" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="admin-motdepasse">Mot de passe <span class="required" aria-hidden="true">*</span></label>
+          <div class="password-wrap">
+            <input type="password" id="admin-motdepasse" name="motdepasse" required
+                   autocomplete="current-password">
+            <button type="button" class="password-toggle" id="toggle-motdepasse"
+                    aria-label="Afficher le mot de passe" aria-pressed="false">Afficher</button>
+          </div>
+        </div>
+
+        <p class="form-note">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+
+        <div class="form-feedback" id="feedback-connexion" role="alert" aria-live="assertive" hidden></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-block" id="bouton-connexion">Se connecter</button>
+        </div>
+
+      </form>
+
+      <p class="login-back">
+        <a href="index.html">← Retour au site</a>
+      </p>
+
+    </div>
+  </main>
+
+  <footer class="admin-footer">
+    <p>&copy; 2026 SHILO Global International Service. Accès réservé au responsable du site.</p>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>

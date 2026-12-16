@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SHILO Global | Espace administrateur — Pages du site</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ===== MENU LATÉRAL ===== -->
+    <aside class="admin-sidebar" aria-label="Menu d'administration">
+      <a href="index.html" class="sidebar-logo" target="_blank" rel="noopener" aria-label="Voir le site public">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <p class="sidebar-title">Gestion</p>
+      <nav class="admin-nav" aria-label="Navigation administrateur">
+        <ul>
+          <li><a href="admin-tableau-de-bord.html">Tableau de bord</a></li>
+          <li><a href="admin-immobilier.html">Immobilier <span class="nav-count" id="nav-biens">3</span></a></li>
+          <li><a href="admin-offres.html">Offres d'emploi <span class="nav-count" id="nav-offres">1</span></a></li>
+          <li><a href="admin-candidatures.html">Candidatures <span class="nav-count" id="nav-candidatures">2</span></a></li>
+          <li><a href="admin-services.html">Services internationaux</a></li>
+          <li><a href="admin-messages.html">Messages <span class="nav-count" id="nav-messages">1</span></a></li>
+          <li><a href="admin-pages.html" class="active" aria-current="page">Pages du site</a></li>
+          <li><a href="admin-parametres.html">Paramètres du site</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <div class="admin-content">
+
+      <header class="admin-topbar">
+        <h1>Pages du site</h1>
+        <div class="admin-topbar-user">
+          <span>Connecté : <strong id="admin-nom">Responsable</strong></span>
+          <button type="button" class="btn btn-logout" id="bouton-deconnexion">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <div class="admin-page-head">
+          <p class="section-intro">Modifiez les textes des pages publiques. Les modifications apparaissent sur le site dès l'enregistrement.</p>
+        </div>
+
+        <!-- ===== SOUS-NAVIGATION ENTRE LES PAGES ===== -->
+        <nav class="page-tabs" aria-label="Choisir une page à modifier">
+          <a href="#page-accueil" class="page-tab">Accueil</a>
+          <a href="#page-apropos" class="page-tab">À propos</a>
+          <a href="#page-placement" class="page-tab">Placement de personnel</a>
+          <a href="#page-services" class="page-tab">Services internationaux</a>
+          <a href="#page-contact" class="page-tab">Contact</a>
+        </nav>
+
+        <!-- ===== ACCUEIL ===== -->
+        <section class="admin-panel" id="page-accueil" aria-labelledby="titre-page-accueil">
+          <h2 id="titre-page-accueil">Accueil</h2>
+
+          <form class="form" id="form-page-accueil" novalidate>
+
+            <div class="field">
+              <label for="accueil-titre">Titre de la bannière <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="accueil-titre" name="titre" required value="SHILO Global International Service">
+            </div>
+
+            <div class="field">
+              <label for="accueil-slogan">Phrase de présentation <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="accueil-slogan" name="slogan" required value="Votre partenaire pour l'immobilier, l'emploi et l'international">
+            </div>
+
+            <div class="field">
+              <label for="accueil-introduction">Texte introductif de la bannière</label>
+              <textarea id="accueil-introduction" name="introduction" rows="3">Nous accompagnons particuliers, entreprises et candidats dans leurs projets, avec sérieux, proximité et un suivi personnalisé à chaque étape.</textarea>
+            </div>
+
+            <div class="field">
+              <label for="accueil-presentation">Présentation de l'entreprise</label>
+              <textarea id="accueil-presentation" name="presentation" rows="4">SHILO Global International Service est une entreprise dédiée à l'accompagnement de ses clients dans trois domaines complémentaires. Notre engagement : une relation de confiance fondée sur la transparence et la qualité de service.</textarea>
+              <p class="field-help">Une ligne vide sépare deux paragraphes.</p>
+            </div>
+
+            <div class="form-feedback" id="feedback-page-accueil" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-small">Enregistrer la page Accueil</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ===== À PROPOS ===== -->
+        <section class="admin-panel" id="page-apropos" aria-labelledby="titre-page-apropos">
+          <h2 id="titre-page-apropos">À propos</h2>
+
+          <form class="form" id="form-page-apropos" novalidate>
+
+            <div class="field">
+              <label for="apropos-presentation-admin">Présentation générale <span class="required" aria-hidden="true">*</span></label>
+              <textarea id="apropos-presentation-admin" name="presentation" rows="5" required></textarea>
+              <p class="field-help">Une ligne vide sépare deux paragraphes.</p>
+            </div>
+
+            <div class="field">
+              <label for="apropos-historique-admin">Historique de l'entreprise</label>
+              <textarea id="apropos-historique-admin" name="historique" rows="4"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="apropos-mission-admin">Mission <span class="required" aria-hidden="true">*</span></label>
+              <textarea id="apropos-mission-admin" name="mission" rows="3" required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="apropos-vision-admin">Vision <span class="required" aria-hidden="true">*</span></label>
+              <textarea id="apropos-vision-admin" name="vision" rows="3" required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="apropos-valeurs-admin">Valeurs</label>
+              <textarea id="apropos-valeurs-admin" name="valeurs" rows="4"></textarea>
+              <p class="field-help">Une valeur par ligne, au format « Titre : description ».</p>
+            </div>
+
+            <div class="field">
+              <label for="apropos-engagements-admin">Engagements envers les clients et partenaires</label>
+              <textarea id="apropos-engagements-admin" name="engagements" rows="4"></textarea>
+              <p class="field-help">Un engagement par ligne.</p>
+            </div>
+
+            <div class="form-feedback" id="feedback-page-apropos" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-small">Enregistrer la page À propos</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ===== PLACEMENT DE PERSONNEL ===== -->
+        <section class="admin-panel" id="page-placement" aria-labelledby="titre-page-placement">
+          <h2 id="titre-page-placement">Placement de personnel</h2>
+
+          <form class="form" id="form-page-placement" novalidate>
+
+            <div class="field">
+              <label for="placement-introduction">Texte d'introduction de la page</label>
+              <textarea id="placement-introduction" name="introduction" rows="3">Une passerelle entre les entreprises qui recrutent et les candidats qui cherchent un emploi.</textarea>
+            </div>
+
+            <div class="field">
+              <label for="placement-employeurs">Texte de la section employeurs</label>
+              <textarea id="placement-employeurs" name="employeurs" rows="3">Renseignez les informations ci-dessous. Votre demande est enregistrée avec le statut « En attente » et sera examinée par SHILO. Elle n'apparaîtra publiquement qu'après validation.</textarea>
+            </div>
+
+            <div class="field">
+              <label for="placement-candidats">Texte de la section candidats</label>
+              <textarea id="placement-candidats" name="candidats" rows="3">Ces offres ont été validées et publiées par SHILO. Sélectionnez une offre pour en consulter le détail et postuler.</textarea>
+            </div>
+
+            <div class="form-feedback" id="feedback-page-placement" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-small">Enregistrer la page Placement</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ===== SERVICES INTERNATIONAUX ===== -->
+        <section class="admin-panel" id="page-services" aria-labelledby="titre-page-services">
+          <h2 id="titre-page-services">Services internationaux</h2>
+
+          <form class="form" id="form-page-services" novalidate>
+
+            <div class="field">
+              <label for="services-presentation-admin">Présentation générale <span class="required" aria-hidden="true">*</span></label>
+              <textarea id="services-presentation-admin" name="presentation" rows="5" required></textarea>
+              <p class="field-help">Une ligne vide sépare deux paragraphes. Les services eux-mêmes se gèrent dans le module « Services internationaux ».</p>
+            </div>
+
+            <div class="form-feedback" id="feedback-page-services" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-small">Enregistrer la page Services</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section class="admin-panel" id="page-contact" aria-labelledby="titre-page-contact">
+          <h2 id="titre-page-contact">Contact</h2>
+
+          <form class="form" id="form-page-contact" novalidate>
+
+            <div class="field">
+              <label for="contact-introduction-admin">Texte d'introduction</label>
+              <textarea id="contact-introduction-admin" name="introduction" rows="3">Une question, un projet, une demande ? Nous vous répondons dans les meilleurs délais.</textarea>
+            </div>
+
+            <div class="field">
+              <label for="contact-confirmation">Message affiché après l'envoi du formulaire</label>
+              <textarea id="contact-confirmation" name="confirmation" rows="2">Merci, votre message a bien été envoyé. Nous vous répondrons dans les meilleurs délais.</textarea>
+            </div>
+
+            <p class="field-help">Les coordonnées, les réseaux sociaux et les horaires se modifient dans « Paramètres du site ».</p>
+
+            <div class="form-feedback" id="feedback-page-contact" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-small">Enregistrer la page Contact</button>
+            </div>
+          </form>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

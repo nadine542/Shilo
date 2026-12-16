@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SHILO Global | Espace administrateur — Offres d'emploi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <!-- ===== MENU LATÉRAL ===== -->
+    <aside class="admin-sidebar" aria-label="Menu d'administration">
+      <a href="index.html" class="sidebar-logo" target="_blank" rel="noopener" aria-label="Voir le site public">
+        <img src="logo-shilo.png" alt="Logo SHILO Global International Service">
+      </a>
+
+      <p class="sidebar-title">Gestion</p>
+      <nav class="admin-nav" aria-label="Navigation administrateur">
+        <ul>
+          <li><a href="admin-tableau-de-bord.html">Tableau de bord</a></li>
+          <li><a href="admin-immobilier.html">Immobilier <span class="nav-count" id="nav-biens">3</span></a></li>
+          <li><a href="admin-offres.html" class="active" aria-current="page">Offres d'emploi <span class="nav-count" id="nav-offres">1</span></a></li>
+          <li><a href="admin-candidatures.html">Candidatures <span class="nav-count" id="nav-candidatures">0</span></a></li>
+          <li><a href="admin-services.html">Services internationaux</a></li>
+          <li><a href="admin-messages.html">Messages <span class="nav-count" id="nav-messages">0</span></a></li>
+          <li><a href="admin-parametres.html">Paramètres du site</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <div class="admin-content">
+
+      <header class="admin-topbar">
+        <h1>Offres d'emploi</h1>
+        <div class="admin-topbar-user">
+          <span>Connecté : <strong id="admin-nom">Responsable</strong></span>
+          <button type="button" class="btn btn-logout" id="bouton-deconnexion">Se déconnecter</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+
+        <div class="admin-page-head">
+          <p class="section-intro">Examinez les offres reçues des employeurs, puis publiez celles qui sont validées.</p>
+        </div>
+
+        <!-- ===== FILTRES ===== -->
+        <form class="admin-toolbar" id="filtres-admin-offres" aria-label="Filtrer les offres">
+          <div class="field search">
+            <label for="recherche-offre">Rechercher</label>
+            <input type="search" id="recherche-offre" name="recherche" placeholder="Poste, entreprise, localisation…">
+          </div>
+          <div class="field">
+            <label for="filtre-offre-statut">Statut</label>
+            <select id="filtre-offre-statut" name="statut">
+              <option value="">Tous les statuts</option>
+              <option value="en_attente">En attente</option>
+              <option value="acceptee">Acceptée</option>
+              <option value="refusee">Refusée</option>
+              <option value="publiee">Publiée</option>
+              <option value="expiree">Expirée</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filtre-offre-contrat-admin">Type de contrat</label>
+            <select id="filtre-offre-contrat-admin" name="contrat">
+              <option value="">Tous</option>
+              <option value="cdi">CDI</option>
+              <option value="cdd">CDD</option>
+              <option value="stage">Stage</option>
+              <option value="interim">Intérim</option>
+              <option value="prestation">Prestation / mission</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+        </form>
+
+        <!-- ===== LISTE DES OFFRES ===== -->
+        <div class="table-wrap">
+          <table class="admin-table">
+            <caption class="visually-hidden">Liste des offres d'emploi reçues et publiées</caption>
+            <thead>
+              <tr>
+                <th scope="col">Poste</th>
+                <th scope="col">Employeur</th>
+                <th scope="col">Contrat</th>
+                <th scope="col">Localisation</th>
+                <th scope="col">Postes</th>
+                <th scope="col">Reçue le</th>
+                <th scope="col">Statut</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <!-- Lignes générées par admin.js à partir de localStorage (clé shilo_demo_v1) -->
+            <tbody id="liste-offres-admin">
+
+              <tr data-id="1">
+                <td><strong>Comptable</strong></td>
+                <td>Entreprise exemple<br><small>Responsable : M. Exemple</small></td>
+                <td>CDI</td>
+                <td>Cotonou</td>
+                <td>2</td>
+                <td>10/12/2026</td>
+                <td><span class="status status-publie">Publiée</span></td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="voir" data-id="1">Détails</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="depublier" data-id="1">Dépublier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="expirer" data-id="1">Marquer expirée</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="1">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="1">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr data-id="2">
+                <td><strong>Agent d'accueil</strong></td>
+                <td>Autre entreprise<br><small>Responsable : Mme Exemple</small></td>
+                <td>CDD</td>
+                <td>Calavi</td>
+                <td>1</td>
+                <td>12/12/2026</td>
+                <td><span class="status status-attente">En attente</span></td>
+                <td>
+                  <div class="table-actions">
+                    <button type="button" class="btn btn-ghost btn-small" data-action="voir" data-id="2">Détails</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="accepter" data-id="2">Accepter</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="refuser" data-id="2">Refuser</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="modifier" data-id="2">Modifier</button>
+                    <button type="button" class="btn btn-ghost btn-small" data-action="supprimer" data-id="2">Supprimer</button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+          <!-- Affiché par admin.js si aucune offre ne correspond aux filtres -->
+          <p class="empty-table" id="offres-vide" hidden>Aucune offre ne correspond à votre recherche.</p>
+        </div>
+
+        <!-- ===== DÉTAIL D'UNE OFFRE (affiché par admin.js au clic sur « Détails ») ===== -->
+        <section class="admin-panel" id="panneau-detail-offre" aria-labelledby="titre-detail-offre" hidden>
+          <div class="admin-page-head">
+            <h2 id="titre-detail-offre">Détail de l'offre</h2>
+            <button type="button" class="btn btn-outline btn-small" id="bouton-fermer-detail">Fermer</button>
+          </div>
+
+          <div class="offre-detail-admin">
+            <p><span class="status" id="detail-statut">En attente</span></p>
+
+            <h3 id="detail-poste">Comptable</h3>
+            <p class="bien-localisation" id="detail-localisation">📍 Cotonou, Bénin</p>
+
+            <h4>Employeur</h4>
+            <ul class="check-list">
+              <li><strong>Entreprise :</strong> <span id="detail-entreprise">Entreprise exemple</span></li>
+              <li><strong>Responsable :</strong> <span id="detail-responsable">M. Exemple</span></li>
+              <li><strong>Téléphone :</strong> <span id="detail-telephone">+229 00 00 00 00</span></li>
+              <li><strong>E-mail :</strong> <span id="detail-email">Non renseigné</span></li>
+            </ul>
+
+            <h4>Description du poste</h4>
+            <div class="rich-text" id="detail-description">
+              <p>Nous recherchons un comptable pour assurer la tenue de la comptabilité générale.</p>
+            </div>
+
+            <h4>Missions</h4>
+            <ul class="check-list" id="detail-missions">
+              <li>Saisie et contrôle des opérations comptables.</li>
+            </ul>
+
+            <h4>Compétences requises</h4>
+            <ul class="check-list" id="detail-competences">
+              <li>Maîtrise des outils de comptabilité informatisée.</li>
+            </ul>
+
+            <h4>Expérience souhaitée</h4>
+            <p id="detail-experience">Deux ans minimum dans un poste comparable.</p>
+
+            <h4>Informations complémentaires</h4>
+            <p id="detail-infos">Poste à pourvoir dès que possible.</p>
+
+            <p class="form-note">Date de publication : <span id="detail-date-publication">—</span> · Date d'expiration : <span id="detail-date-expiration">—</span></p>
+          </div>
+
+          <!-- Lien vers les candidatures de cette offre -->
+          <div class="form-actions">
+            <a href="admin-candidatures.html" class="btn btn-outline" id="lien-candidatures-offre">Voir les candidatures de cette offre</a>
+          </div>
+        </section>
+
+        <!-- ===== FORMULAIRE DE MODIFICATION D'UNE OFFRE (affiché par admin.js au clic sur « Modifier ») ===== -->
+        <section class="admin-panel" id="panneau-modifier-offre" aria-labelledby="titre-modifier-offre" hidden>
+          <h2 id="titre-modifier-offre">Modifier l'offre</h2>
+
+          <form class="form" id="form-modifier-offre" novalidate>
+
+            <input type="hidden" name="id" id="modif-offre-id" value="">
+
+            <fieldset>
+              <legend>Le poste</legend>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="modif-poste">Poste <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="modif-poste" name="poste" required>
+                </div>
+                <div class="field">
+                  <label for="modif-nombre">Nombre de postes <span class="required" aria-hidden="true">*</span></label>
+                  <input type="number" id="modif-nombre" name="postes" min="1" step="1" required>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="modif-contrat">Type de contrat <span class="required" aria-hidden="true">*</span></label>
+                  <select id="modif-contrat" name="contrat" required>
+                    <option value="cdi">CDI</option>
+                    <option value="cdd">CDD</option>
+                    <option value="stage">Stage</option>
+                    <option value="interim">Intérim</option>
+                    <option value="prestation">Prestation / mission</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="modif-localisation">Localisation <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="modif-localisation" name="localisation" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="modif-description">Description du poste <span class="required" aria-hidden="true">*</span></label>
+                <textarea id="modif-description" name="description" rows="5" required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="modif-missions">Missions (une par ligne)</label>
+                <textarea id="modif-missions" name="missions" rows="4"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="modif-competences">Compétences requises (une par ligne)</label>
+                <textarea id="modif-competences" name="competences" rows="4"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="modif-experience">Expérience souhaitée</label>
+                <input type="text" id="modif-experience" name="experience">
+              </div>
+
+              <div class="field">
+                <label for="modif-infos">Informations complémentaires</label>
+                <textarea id="modif-infos" name="infos" rows="3"></textarea>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Publication</legend>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="modif-expiration">Date d'expiration</label>
+                  <input type="date" id="modif-expiration" name="expiration">
+                  <p class="field-help">Au-delà de cette date, l'offre n'est plus visible sur le site.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-feedback" id="feedback-modifier-offre" role="status" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+              <button type="button" class="btn btn-outline" id="bouton-annuler-modif-offre">Annuler</button>
+            </div>
+
+          </form>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- ===== CONFIRMATION DE SUPPRESSION ===== -->
+  <div class="modal-overlay" id="modal-suppression-offre" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titre-suppression-offre">
+      <h2 id="titre-suppression-offre">Supprimer cette offre ?</h2>
+      <p>L'offre « <span id="suppression-offre-poste"></span> » sera retirée définitivement. Les candidatures déjà reçues restent consultables.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="bouton-annuler-suppression-offre">Annuler</button>
+        <button type="button" class="btn btn-danger" id="bouton-confirmer-suppression-offre">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRMATION DE REFUS ===== -->
+  <div class="modal-overlay" id="modal-refus-offre" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titre-refus-offre">
+      <h2 id="titre-refus-offre">Refuser cette offre ?</h2>
+      <p>L'offre « <span id="refus-offre-poste"></span> » sera marquée comme refusée. Vous pouvez indiquer un motif, qui restera visible uniquement dans l'espace administrateur.</p>
+      <div class="field">
+        <label for="motif-refus">Motif (facultatif)</label>
+        <textarea id="motif-refus" rows="3"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="bouton-annuler-refus">Annuler</button>
+        <button type="button" class="btn btn-danger" id="bouton-confirmer-refus">Refuser l'offre</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
